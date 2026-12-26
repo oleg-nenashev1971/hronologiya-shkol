@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Хронология школ отечественной управленческой мысли (1832–2026)</title>
+<style>
+:root {
+  --year-start: 1830;
+  --year-end: 2026;
+  --years: 175;
+  --px-per-year: 7;
+  --col-name: 280px;
+  --row-height: 56px;
+  --bg: #fafaf7;
+  --line: #d0d0c8;
+  --bloom: #4a8c3e;
+  --bloom-light: #a8d49e;
+  --suppression: #8a3a3a;
+  --suppression-light: #d8a6a6;
+  --revival: #2c5f8d;
+  --revival-light: #9bc1de;
+  --author: #6a4a8a;
+  --author-key: #2c1e3f;
+  --author-secondary: #a48ec6;
+  --link: #b87a2e;
+  --west: #5a8a8c;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  color: #222;
+}
+header {
+  padding: 20px 30px 14px;
+  background: linear-gradient(180deg, #f0ede4, #fafaf7);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.subtitle {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+/* === ГЛАВНЫЕ ВКЛАДКИ верхнего уровня (3 модуля) === */
+.main-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  align-items: stretch;
+  border-bottom: 3px solid #c0c0b8;
+  margin: 14px 0 0;
+  background: #f5f3eb;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+}
+.main-tabs button {
+  background: transparent;
+  border: none;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -3px;
+  padding: 16px 30px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #555;
+  letter-spacing: 0.3px;
+  flex: 1;
+  text-align: center;
+  position: relative;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.main-tabs button + button { border-left: 1px solid #d6d3c8; }
+.main-tabs button .num {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #999;
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.main-tabs button:hover {
+  background: #ece8dd;
+  color: #1a1a1a;
+}
+.main-tabs button:hover .num { color: #777; }
+/* Активные большие табы окрашены в цвет соответствующего модуля */
+.main-tabs button[data-module="schools"].active {
+  color: #1a1a1a;
+  border-bottom-color: var(--suppression);
+  background: #faf7f2;
+}
+.main-tabs button[data-module="schools"].active .num { color: var(--suppression); }
+.main-tabs button[data-module="connections"].active {
+  color: #1a1a1a;
+  border-bottom-color: var(--link);
+  background: #faf7f2;
+}
+.main-tabs button[data-module="connections"].active .num { color: var(--link); }
+.main-tabs button[data-module="patterns"].active {
+  color: #1a1a1a;
+  border-bottom-color: var(--revival);
+  background: #faf7f2;
+}
+.main-tabs button[data-module="patterns"].active .num { color: var(--revival); }
+
+/* Модули верхнего уровня — переключаемые */
+.module.hidden { display: none; }
+
+/* === ВКЛАДКИ внутри модуля (вместо прежних кнопок-фильтров) === */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  align-items: stretch;
+  font-size: 13px;
+  border-bottom: 2px solid #c0c0b8;
+  margin-top: 6px;
+}
+.controls button {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 10px 16px 9px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  letter-spacing: 0.2px;
+  transition: color 0.12s, background 0.12s, border-color 0.12s;
+}
+.controls button:hover {
+  background: #f0ede4;
+  color: #1a1a1a;
+}
+.controls button.active {
+  color: #1a1a1a;
+  border-bottom-color: #8a3a3a;
+  background: #faf7f2;
+}
+.controls button.active::before {
+  content: "";
+}
+/* Большой заголовок активной вкладки (виден когда выбрана конкретная секция) */
+.active-section-banner {
+  display: none;
+  background: linear-gradient(180deg, #f5f1e6, #fafaf7);
+  padding: 14px 30px 10px;
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+}
+.active-section-banner.visible { display: block; }
+.active-section-banner .label {
+  font-size: 11px;
+  color: #8a3a3a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.active-section-banner .title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.active-section-banner .meta {
+  font-size: 12px;
+  color: #666;
+  margin-top: 3px;
+  font-style: italic;
+}
+
+/* Вкладки модуля связей */
+.conn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  align-items: stretch;
+  font-size: 13px;
+  border-bottom: 2px solid #c0c0b8;
+  margin: 6px 0 16px;
+}
+.conn-controls button {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 9px 14px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  letter-spacing: 0.2px;
+  transition: color 0.12s, background 0.12s, border-color 0.12s;
+}
+.conn-controls button:hover {
+  background: #f0ede4;
+  color: #1a1a1a;
+}
+.conn-controls button.active {
+  color: #1a1a1a;
+  border-bottom-color: var(--link);
+  background: #faf7f2;
+}
+.conn-group.hidden { display: none; }
+
+/* Вкладки модуля «Ключевые закономерности» */
+.pattern-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  align-items: stretch;
+  font-size: 13px;
+  border-bottom: 2px solid #c0c0b8;
+  margin: 6px 0 16px;
+}
+.pattern-controls button {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 9px 14px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  letter-spacing: 0.2px;
+  transition: color 0.12s, background 0.12s, border-color 0.12s;
+}
+.pattern-controls button:hover {
+  background: #f0ede4;
+  color: #1a1a1a;
+}
+.pattern-controls button.active {
+  color: #1a1a1a;
+  border-bottom-color: var(--revival);
+  background: #faf7f2;
+}
+.pattern {
+  margin-top: 4px;
+}
+.pattern.hidden { display: none; }
+.active-pattern-banner {
+  display: none;
+  background: linear-gradient(180deg, #e6eef5, #fafaf7);
+  padding: 12px 18px 8px;
+  border-left: 3px solid var(--revival);
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 12px;
+}
+.active-pattern-banner.visible { display: block; }
+.active-pattern-banner .label {
+  font-size: 11px;
+  color: var(--revival);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.active-pattern-banner .title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.active-conn-banner {
+  display: none;
+  background: linear-gradient(180deg, #f5ede0, #fafaf7);
+  padding: 12px 18px 8px;
+  border-left: 3px solid var(--link);
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 12px;
+}
+.active-conn-banner.visible { display: block; }
+.active-conn-banner .label {
+  font-size: 11px;
+  color: var(--link);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.active-conn-banner .title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: #444;
+  align-items: center;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-swatch {
+  display: inline-block;
+  width: 28px;
+  height: 12px;
+  border-radius: 2px;
+}
+.legend-swatch.bloom { background: var(--bloom); }
+.legend-swatch.suppression { background: var(--suppression); }
+.legend-swatch.revival { background: var(--revival); }
+.legend-swatch.author { background: var(--author); border-radius: 50%; width: 10px; height: 10px; position: static; cursor: default; }
+.legend-swatch.author-key { background: var(--author-key); border-radius: 50%; width: 12px; height: 12px; border: 1.5px solid #fff; box-shadow: 0 0 0 1px var(--author-key); }
+.legend-swatch.author-secondary { background: var(--author-secondary); border-radius: 50%; width: 8px; height: 8px; }
+.legend-swatch.link { background: var(--link); height: 2px; }
+.legend-swatch.west { background: var(--west); border-radius: 2px; }
+.kontur { font-size: 11px; margin-right: 2px; cursor: help; }
+.kontur.k-uni { color: #8e44ad; font-weight: 700; }
+
+main {
+  padding: 0 30px 30px;
+}
+.timeline-wrap {
+  position: relative;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-top: 20px;
+}
+.timeline {
+  position: relative;
+  width: calc(var(--col-name) + var(--years) * var(--px-per-year) + 40px);
+  min-height: 100px;
+}
+.year-axis {
+  position: sticky;
+  top: 0;
+  background: #f5f3eb;
+  border-bottom: 1px solid var(--line);
+  height: 36px;
+  display: flex;
+  z-index: 10;
+}
+.year-axis-spacer { width: var(--col-name); flex-shrink: 0; border-right: 1px solid var(--line); }
+.year-axis-scale { position: relative; flex: 1; height: 100%; }
+.year-tick {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-left: 1px solid #c8c8c0;
+  font-size: 10px;
+  color: #555;
+  padding-left: 3px;
+  padding-top: 18px;
+}
+.year-tick.major { border-left: 1px solid #888; font-weight: 700; color: #222; }
+.year-tick.century { border-left: 2px solid #444; font-weight: 700; color: #000; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  background: #ece8dd;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  height: 26px;
+  position: relative;
+}
+.section-header.hidden { display: none; }
+.section-header .name {
+  width: var(--col-name);
+  padding: 0 12px;
+  font-weight: 700;
+  font-size: 12px;
+  color: #1a1a1a;
+  border-right: 1px solid var(--line);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.school-row {
+  display: flex;
+  height: var(--row-height);
+  border-bottom: 1px solid #ebe8df;
+  position: relative;
+}
+.school-row:hover { background: #faf8f0; }
+.school-row.hidden { display: none; }
+.school-row.tall { height: calc(var(--row-height) + 14px); }
+
+.school-name {
+  width: var(--col-name);
+  padding: 6px 12px;
+  border-right: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #f9f7ee;
+}
+.school-name .school-title { font-weight: 700; color: #1a1a1a; }
+.school-name .school-meta { font-size: 10px; color: #666; margin-top: 2px; font-style: italic; }
+
+.school-track {
+  flex: 1;
+  position: relative;
+}
+.school-track::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(var(--px-per-year) * 10px - 1px),
+    #ede9dd calc(var(--px-per-year) * 10px - 1px),
+    #ede9dd calc(var(--px-per-year) * 10px)
+  );
+  pointer-events: none;
+}
+
+.period {
+  position: absolute;
+  height: 14px;
+  top: 8px;
+  border-radius: 2px;
+  font-size: 10px;
+  color: #fff;
+  padding: 0 5px;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: help;
+}
+.period.bloom { background: var(--bloom); }
+.period.suppression {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--suppression),
+    var(--suppression) 4px,
+    #732e2e 4px,
+    #732e2e 8px
+  );
+}
+.period.revival { background: var(--revival); }
+
+.author {
+  position: absolute;
+  top: 28px;
+  height: 10px;
+  background: var(--author);
+  border-radius: 2px;
+  cursor: help;
+}
+.author.key {
+  background: var(--author-key);
+  border: 1px solid #fff;
+  box-shadow: 0 0 0 1px var(--author-key);
+  height: 12px;
+  top: 27px;
+  z-index: 3;
+}
+.author.secondary {
+  background: var(--author-secondary);
+  height: 6px;
+  top: 42px;
+}
+.author.west {
+  background: var(--west);
+  height: 10px;
+  top: 42px;
+}
+.death-marker {
+  position: absolute;
+  top: 24px;
+  width: 2px;
+  height: 18px;
+  background: #c0392b;
+  z-index: 4;
+  cursor: help;
+}
+.death-marker::after {
+  content: '✕';
+  position: absolute;
+  top: -10px;
+  left: -3px;
+  font-size: 8px;
+  color: #c0392b;
+  font-weight: 700;
+}
+
+.tooltip {
+  position: fixed;
+  background: #1a1a1a;
+  color: #f0f0e8;
+  padding: 6px 10px;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 1.4;
+  pointer-events: none;
+  max-width: 360px;
+  z-index: 200;
+  box-shadow: 0 3px 12px rgba(0,0,0,.25);
+  display: none;
+}
+.tooltip strong { color: #f9d278; }
+
+.summary, .connections {
+  margin-top: 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 20px 24px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.summary h2, .connections h2 {
+  font-size: 16px;
+  margin: 0 0 12px;
+  color: #1a1a1a;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.summary h3 {
+  font-size: 13px;
+  margin: 16px 0 6px;
+  color: #2c2c2c;
+}
+.summary ul { margin: 0 0 8px 20px; padding: 0; }
+.summary li { margin-bottom: 3px; }
+.note {
+  font-size: 11px;
+  color: #666;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+/* СВЯЗИ */
+.conn-group {
+  margin-top: 18px;
+  padding: 10px 14px;
+  background: #f8f6ee;
+  border-left: 4px solid var(--link);
+  border-radius: 0 4px 4px 0;
+}
+.conn-group h3 {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: #1a1a1a;
+}
+.conn-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 6px 18px;
+  font-size: 12px;
+}
+.conn {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.9fr) 16px minmax(140px, 1fr) auto;
+  gap: 6px;
+  align-items: baseline;
+  padding: 2px 0;
+  border-bottom: 1px dotted #d8d4c4;
+}
+.conn .from { font-weight: 700; color: #444; text-align: right; }
+.conn .arr { text-align: center; color: var(--link); font-weight: 700; }
+.conn .to { font-weight: 700; color: #1a1a1a; }
+.conn .note-text { grid-column: 1 / 5; font-size: 11px; color: #666; font-style: italic; padding-left: 4px; }
+.conn-group.borrowing { border-left-color: var(--west); }
+.conn-group.borrowing .conn .arr { color: var(--west); }
+.conn-group.heritage { border-left-color: var(--bloom); }
+.conn-group.heritage .conn .arr { color: var(--bloom); }
+.conn-group.institutional { border-left-color: var(--revival); }
+.conn-group.institutional .conn .arr { color: var(--revival); }
+.conn-group.polemic { border-left-color: var(--suppression); }
+.conn-group.polemic .conn .arr { color: var(--suppression); }
+.conn-group.personal { border-left-color: var(--author); }
+.conn-group.personal .conn .arr { color: var(--author); }
+.conn-group.patron { border-left-color: #d4a534; }
+.conn-group.patron .conn .arr { color: #d4a534; }
+.conn-group.bridge { border-left-color: #8b6f47; }
+.conn-group.bridge .conn .arr { color: #8b6f47; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Хронология школ и направлений отечественной управленческой мысли (1832–2026)</h1>
+  <div class="subtitle">«В тени успеха: забытые истоки отечественного менеджмента» — 52 школы, 115+ авторов, ~195 лет, 7 типов связей</div>
+</header>
+
+<div class="main-tabs" role="tablist">
+  <button data-module="schools" class="active"><span class="num">01</span>Все школы</button>
+  <button data-module="connections"><span class="num">02</span>Связи между школами и направлениями</button>
+  <button data-module="patterns"><span class="num">03</span>Закономерности</button>
+</div>
+
+<main>
+
+<section id="module-schools" class="module module-schools">
+
+<div class="controls" role="tablist">
+  <button data-filter="all" class="active">Все школы</button>
+  <button data-filter="foundations">А. Дореволюционные основы</button>
+  <button data-filter="not">Б. НОТ 1920-х</button>
+  <button data-filter="early-soviet">В. Параллельные раннесоветские</button>
+  <button data-filter="economics-1920s">Г. Экономика 1920-х</button>
+  <button data-filter="post-war">Д. Послевоенные</button>
+  <button data-filter="late-soviet">Е. Позднесоветские</button>
+  <button data-filter="post-soviet">Ж. Постсоветские</button>
+</div>
+
+<div class="controls kontur-controls" role="tablist" style="margin-top:-6px">
+  <span style="font-size:11px;color:#888;align-self:center;margin-right:2px">Контур:</span>
+  <button data-kontur-filter="all" class="active">Все контуры</button>
+  <button data-kontur-filter="eco">🏛 Экономика (нар. хозяйство)</button>
+  <button data-kontur-filter="org">🏭 Организация (предприятие)</button>
+  <button data-kontur-filter="uni">◈ Универсальные</button>
+</div>
+
+<div id="activeSectionBanner" class="active-section-banner">
+  <div class="label">Раздел</div>
+  <div class="title" id="activeSectionTitle"></div>
+  <div class="meta" id="activeSectionMeta"></div>
+</div>
+
+<div class="legend">
+  <span class="legend-item"><span class="legend-swatch bloom"></span>Расцвет / активная разработка</span>
+  <span class="legend-item"><span class="legend-swatch suppression"></span>Разгром / забвение</span>
+  <span class="legend-item"><span class="legend-swatch revival"></span>Возрождение / реабилитация</span>
+  <span class="legend-item"><span class="legend-swatch author-key"></span>Ключевая фигура школы</span>
+  <span class="legend-item"><span class="legend-swatch author"></span>Авторы первой линии</span>
+  <span class="legend-item"><span class="legend-swatch author-secondary"></span>Авторы второй линии</span>
+  <span class="legend-item"><span class="legend-swatch west"></span>Зарубежное влияние</span>
+  <span class="legend-item"><span style="color: #c0392b; font-weight: 700;">✕</span>&nbsp;Расстрел / трагическая гибель</span>
+  <span class="legend-item">🏛&nbsp;Контур «экономика» (нар. хозяйство)</span>
+  <span class="legend-item">🏭&nbsp;Контур «организация» (предприятие, труд)</span>
+  <span class="legend-item"><span style="color:#8e44ad;font-weight:700">◈</span>&nbsp;Универсальные (оба контура)</span>
+</div>
+<div class="timeline-wrap">
+<div class="timeline" id="timeline"></div>
+</div>
+
+</section>
+
+<section id="module-connections" class="module module-connections hidden">
+<!-- СВЯЗИ МЕЖДУ ШКОЛАМИ -->
+<div class="connections">
+<h2>Связи между школами и направлениями</h2>
+<p style="font-size: 12px; color: #555; margin: 0 0 10px;">Семь типов связей, связывающих 52 школы в единое поле отечественной управленческой мысли. Стрелка «<span style="color:var(--link)">→</span>» обозначает направление влияния.</p>
+
+<div class="conn-controls" role="tablist">
+  <button data-conn-filter="all" class="active">Все связи</button>
+  <button data-conn-filter="borrowing">I. С Запада</button>
+  <button data-conn-filter="heritage">II. Учитель → ученик</button>
+  <button data-conn-filter="institutional">III. Институции</button>
+  <button data-conn-filter="polemic">IV. Полемики</button>
+  <button data-conn-filter="personal">V. Личные</button>
+  <button data-conn-filter="patron">VI. Политическое патронство</button>
+  <button data-conn-filter="bridge">VII. Мосты 1920-х</button>
+  <button data-conn-filter="exporting">VIII. Экспорт идей</button>
+</div>
+
+<div id="activeConnBanner" class="active-conn-banner">
+  <div class="label">Тип связей</div>
+  <div class="title" id="activeConnTitle"></div>
+</div>
+
+<div class="conn-group borrowing">
+  <h3>I. Заимствования с Запада <span style="font-weight:400;color:#666;font-size:12px;">(20 связей в трёх волнах)</span></h3>
+
+  <h4 style="margin:14px 0 6px;color:#444;font-size:13px;">I.1. Ранние заимствования 1900–1925 — Тейлор, Файоль, Эмерсон, балансоведение, психотехника</h4>
+  <div class="conn-list">
+    <div class="conn"><span class="from">Ф. У. Тейлор (США, 1856–1915)</span><span class="arr">→</span><span class="to">ЦИТ Гастев</span><span style="font-size:10px;color:#888">1908–1925</span><div class="note-text">«Принципы научного управления» (1911); Гастев переработал в «трудовую установку»</div></div>
+    <div class="conn"><span class="from">А. Файоль (Франция, 1841–1925)</span><span class="arr">→</span><span class="to">ИТУ Розмирович</span><span style="font-size:10px;color:#888">1916–1924</span><div class="note-text">«Общая теория администрирования» (1916); универсальность управленческих функций</div></div>
+    <div class="conn"><span class="from">Г. Эмерсон (США, 1853–1931)</span><span class="arr">→</span><span class="to">ЦИТ + ИТУ + Есманский</span><span style="font-size:10px;color:#888">1912–1925</span><div class="note-text">«12 принципов производительности» (1912); широко цитируется во всех 4 школах НОТ</div></div>
+    <div class="conn"><span class="from">Ф. Беста (Венеция, 1845–1923)</span><span class="arr">→</span><span class="to">Балансовая школа Галагана</span><span style="font-size:10px;color:#888">1907–1920</span><div class="note-text">Стажировка Галагана в Высшей коммерческой школе Венеции; логисмографическая традиция</div></div>
+    <div class="conn"><span class="from">И. Ф. Шер (Швейцария, 1846–1924)</span><span class="arr">→</span><span class="to">Балансовая школа Рудановского</span><span style="font-size:10px;color:#888">1900–1930</span><div class="note-text">«Бухгалтерия и баланс» — основа балансоведения Рудановского</div></div>
+    <div class="conn"><span class="from">Г. Мюнстерберг (Германия, 1863–1916)</span><span class="arr">→</span><span class="to">Психотехника Шпильрейна</span><span style="font-size:10px;color:#888">1913–1925</span><div class="note-text">«Психология и хозяйственная жизнь» (1912) — переведена в Каплуновский корпус</div></div>
+  </div>
+
+  <h4 style="margin:18px 0 6px;color:#444;font-size:13px;">I.2. Послевоенная — кибернетика и экономико-математика 1948–1959</h4>
+  <div class="conn-list">
+    <div class="conn"><span class="from">Н. Винер (США, 1894–1964)</span><span class="arr">→</span><span class="to">Кибернетика Берга</span><span style="font-size:10px;color:#888">1948–1959</span><div class="note-text">«Кибернетика» (1948); через Берга реабилитирована в СССР 1955–1959</div></div>
+    <div class="conn"><span class="from">В. В. Леонтьев (США, 1905–1999)</span><span class="arr">→</span><span class="to">Межотраслевой баланс Немчинова</span><span style="font-size:10px;color:#888">1956–1959</span><div class="note-text">Метод «затраты–выпуск»; первый советский МОБ 1959</div></div>
+  </div>
+
+  <h4 style="margin:18px 0 6px;color:#444;font-size:13px;">🟥 I.3. Японская волна 1980–2026 — TPS, кайдзен, lean, качество</h4>
+  <div class="conn-list">
+    <div class="conn"><span class="from">У. Э. Деминг (США→Япония, 1950)</span><span class="arr">→</span><span class="to">В. А. Лапидус (НН, Центр «Приоритет»)</span><span style="font-size:10px;color:#888">1990-е+</span><div class="note-text">14 принципов Деминга → проводник в РФ через нижегородский Центр «Приоритет» и СМК-сообщество</div></div>
+    <div class="conn"><span class="from">Тайити Оно (Toyota, 1978)</span><span class="arr">→</span><span class="to">Lean-сообщество РФ + РЦК-инфраструктура</span><span style="font-size:10px;color:#888">2003–2026</span><div class="note-text">«Toyota Production System» (1978 рус. 2005); 1500+ компаний в РФ внедряли элементы TPS через РЦК (2014+)</div></div>
+    <div class="conn"><span class="from">Сигео Синго (Япония, 1909–1990)</span><span class="arr">→</span><span class="to">SMED + Poka-Yoke в РФ-консалтинге</span><span style="font-size:10px;color:#888">1985–2026</span><div class="note-text">Быстрая переналадка и защита от ошибок — рабочие инструменты российских lean-консультантов 2005+</div></div>
+    <div class="conn"><span class="from">Масааки Имаи (Япония, 1986)</span><span class="arr">→</span><span class="to">Кайдзен-проекты РФ</span><span style="font-size:10px;color:#888">1996–2026</span><div class="note-text">«Кайдзен» (1986, рус. 2004); философия непрерывных улучшений как основа российских lean-программ</div></div>
+    <div class="conn"><span class="from">С. Накадзима (JIPM, 1971)</span><span class="arr">→</span><span class="to">TPM/ОЕЕ в РФ</span><span style="font-size:10px;color:#888">2000–2026</span><div class="note-text">Total Productive Maintenance + ОЕЕ-метрика — стандарт оценки эффективности оборудования в РФ 2010+</div></div>
+    <div class="conn"><span class="from">Дж. Лайкер (США об Японии, 2004)</span><span class="arr">→</span><span class="to">Российские lean-практики</span><span style="font-size:10px;color:#888">2008–2026</span><div class="note-text">«The Toyota Way» (2004, рус. 2005); самый цитируемый текст в российском lean-сообществе 2010-х</div></div>
+  </div>
+
+  <h4 style="margin:18px 0 6px;color:#444;font-size:13px;">🟦 I.4. Современная западная волна 1980–2026 — TOC, BPR, BSC, контроллинг, MBO</h4>
+  <div class="conn-list">
+    <div class="conn"><span class="from">Э. Голдратт (Израиль/США, 1984)</span><span class="arr">→</span><span class="to">Д. Е. Егоров (СПб) + В. Е. Вальчук (Челябинск)</span><span style="font-size:10px;color:#888">1995–2026</span><div class="note-text">«Цель» (1984, рус. 2009); Теория ограничений как переоткрытие НОТ — TOC-сообщество РФ. ⚠️ Парадокс: исходные идеи throughput-логики формулирует Л. В. Канторович в 1943 г. (см. VIII.4), но РФ импортирует их через Голдратта 40 лет спустя</div></div>
+    <div class="conn"><span class="from">М. Хаммер + Дж. Чампи (США, 1993)</span><span class="arr">→</span><span class="to">Реинжиниринг бизнес-процессов в РФ</span><span style="font-size:10px;color:#888">1995–2010</span><div class="note-text">«Reengineering the Corporation» (1993, рус. 1997); реинжиниринг как канон российского бизнес-консалтинга 1990-х–2000-х</div></div>
+    <div class="conn"><span class="from">Р. Каплан + Д. Нортон (США, 1992)</span><span class="arr">→</span><span class="to">BSC-сообщество РФ</span><span style="font-size:10px;color:#888">2002–2026</span><div class="note-text">Balanced Scorecard (1992); стратегические карты — стандарт планирования крупных российских компаний</div></div>
+    <div class="conn"><span class="from">П. Друкер (Австрия/США, 1954)</span><span class="arr">→</span><span class="to">Постсоветский менеджмент-канон РФ</span><span style="font-size:10px;color:#888">1992–2026</span><div class="note-text">«The Practice of Management» (1954, рус. 2003); MBO, эффективный руководитель — базовая литература MBA-программ РФ</div></div>
+    <div class="conn"><span class="from">П. Хорват + К. Эшенбах (Германия, 1980-е)</span><span class="arr">→</span><span class="to">В. Б. Ивашкевич (Казань, КГФЭИ)</span><span style="font-size:10px;color:#888">1995–2026</span><div class="note-text">Немецкая школа контроллинга — проводник в РФ через КГФЭИ; учебники Ивашкевича 1996–2020</div></div>
+    <div class="conn"><span class="from">Ч. Хорнгрен (США, 1962+)</span><span class="arr">→</span><span class="to">Палий, Стуков, Ивашкевич</span><span style="font-size:10px;color:#888">1990–2026</span><div class="note-text">Cost Accounting (1962+); managerial accounting вытесняет советскую школу калькуляции Жебрака–Бунимовича–Маргулиса в 1990-е</div></div>
+  </div>
+
+  <div class="note" style="margin-top:14px;font-size:11px;">
+    <strong>🔥 Парадокс портативности (по линии связей):</strong> в I.1–I.2 советская мысль активно <em>заимствовала</em>, перерабатывала и развивала идеи Запада (Тейлор → Гастев, Винер → Берг). В I.3–I.4 после 1990 г. произошло обратное: внешний канон (lean, TOC, BPR, BSC, контроллинг) был <em>импортирован готовым</em>, а советская школа 1955–1989 гг. (Жебрак, Бунимович, Маргулис, Палий, Каменицер, Сербиенко, Парамонов, Митрофанов С. П.) — забыта и не канонизирована. Отсюда сюжет книги: «свои идеи были, но не сохранились как национальный канон».
+  </div>
+</div>
+
+<div class="conn-group heritage">
+  <h3>II. Внутренние преемства (учитель → ученик) <span style="font-weight:400;color:#666;font-size:12px;">(8 цепочек)</span></h3>
+  <div class="conn-list">
+    <div class="conn"><span class="from">Сеченов</span><span class="arr">→</span><span class="to">Данилевский → Павлов → Бернштейн</span><div class="note-text">Физиологическая школа: рефлекторная природа психики → физиология труда → физиология активности</div></div>
+    <div class="conn"><span class="from">Бехтерев</span><span class="arr">→</span><span class="to">Лазурский → Шпильрейн → Геллерштейн</span><div class="note-text">Психология личности → характерология → психотехника → психофизиология труда</div></div>
+    <div class="conn"><span class="from">Челпанов</span><span class="arr">→</span><span class="to">Корнилов (захват ин-та 1923)</span><div class="note-text">Психологический ин-т МГУ: идеалистическая → «реактологическая» программа</div></div>
+    <div class="conn"><span class="from">Канторович</span><span class="arr">→</span><span class="to">Макаров</span><div class="note-text">Линейное программирование → агент-ориентированные модели (60-летняя линия)</div></div>
+    <div class="conn"><span class="from">Немчинов</span><span class="arr">→</span><span class="to">Федоренко → Макаров</span><div class="note-text">Директора ЦЭМИ: 1958 ЛЭММ → 1963–1985 ЦЭМИ → с 1985 эпоха Макарова</div></div>
+    <div class="conn"><span class="from">Розмирович</span><span class="arr">→</span><span class="to">Дрезен → Дунаевский</span><div class="note-text">ИТУ при РКИ → ВСУИТ (Харьков): производственная школа НОТ</div></div>
+    <div class="conn"><span class="from">Анчишкин</span><span class="arr">→</span><span class="to">Яременко (ИЭП НТП)</span><div class="note-text">Прогнозирование НТП: 1985 основание → 1987 преемник</div></div>
+    <div class="conn"><span class="from">Аганбегян</span><span class="arr">→</span><span class="to">Гранберг (ИЭОПП)</span><div class="note-text">Новосибирская школа: 1965–1985 Аганбегян, 1985–1991 Гранберг</div></div>
+  </div>
+</div>
+
+<div class="conn-group institutional">
+  <h3>III. Институциональные связи (одна площадка → много фигур) <span style="font-weight:400;color:#666;font-size:12px;">(6 узлов)</span></h3>
+  <div class="conn-list">
+    <div class="conn"><span class="from">ЦЭМИ-генерация (1963+)</span><span class="arr">→</span><span class="to">7 академиков</span><div class="note-text">Федоренко-Аганбегян-Шаталин-Анчишкин-Львов-Петраков-Макаров — кузница реформистских кадров</div></div>
+    <div class="conn"><span class="from">ВНИИТЭ (1962+)</span><span class="arr">→</span><span class="to">Мунипов, Минервин, Зинченко</span><div class="note-text">Эргономика, журнал «Техническая эстетика», хрестоматия 1983</div></div>
+    <div class="conn"><span class="from">МИУ / ГУУ</span><span class="arr">→</span><span class="to">Козлова, Каменицер, Дейнеко</span><div class="note-text">Московский инженерно-экономический → Государственный университет управления</div></div>
+    <div class="conn"><span class="from">ЦКК–РКИ (1922+)</span><span class="arr">→</span><span class="to">Розмирович, Дрезен, Дунаевский, Куйбышев, Кактынь</span><div class="note-text">Группа рационализаторов аппарата управления</div></div>
+    <div class="conn"><span class="from">Госплан (1921+)</span><span class="arr">→</span><span class="to">Кржижановский, Струмилин, Кактынь</span><div class="note-text">Институциональный центр планового дела</div></div>
+    <div class="conn"><span class="from">НКТ–ГИОТ (1918+)</span><span class="arr">→</span><span class="to">Каплун, Шпильрейн, Кекчеев</span><div class="note-text">Наркомат труда — институциональный «дублёр» ЦИТа на медико-гигиенической стороне</div></div>
+  </div>
+</div>
+
+<div class="conn-group polemic">
+  <h3>IV. Полемики (конкурирующие школы) <span style="font-weight:400;color:#666;font-size:12px;">(8 столкновений)</span></h3>
+  <div class="conn-list">
+    <div class="conn"><span class="from">Бухарин</span><span class="arr">↔</span><span class="to">Преображенский</span><span style="font-size:10px;color:#888">1924–1927</span><div class="note-text">Темпы накопления: «врастание» vs «первоначальное соц. накопление»</div></div>
+    <div class="conn"><span class="from">Розмирович (ИТУ)</span><span class="arr">↔</span><span class="to">Витке (социальная школа)</span><span style="font-size:10px;color:#888">1924–1929</span><div class="note-text">Scientific management vs Human Relations за полвека до Мэйо</div></div>
+    <div class="conn"><span class="from">Сиверс (петроградская)</span><span class="arr">↔</span><span class="to">Рудановский (московская)</span><span style="font-size:10px;color:#888">1910–1934</span><div class="note-text">Счётная vs балансовая школы бухучёта: первичность счёта или баланса</div></div>
+    <div class="conn"><span class="from">Галаган (логисмография)</span><span class="arr">↔</span><span class="to">Рудановский (балансовая теория)</span><span style="font-size:10px;color:#888">1920-е</span><div class="note-text">Внутри балансовой школы: классификация счетов vs структура баланса</div></div>
+    <div class="conn"><span class="from">Галаган</span><span class="arr">↔</span><span class="to">Лунский</span><span style="font-size:10px;color:#888">1920-е</span><div class="note-text">Классификация счетов: «активно-пассивные» позиции</div></div>
+    <div class="conn"><span class="from">Гастев (ЦИТ)</span><span class="arr">↔</span><span class="to">Есманский (Таганрог)</span><span style="font-size:10px;color:#888">1921–1924</span><div class="note-text">Лабораторный («узкая база») vs системный («организаторское дело»)</div></div>
+    <div class="conn"><span class="from">Гастев (ЦИТ)</span><span class="arr">↔</span><span class="to">Керженцев (Лига «Время»)</span><span style="font-size:10px;color:#888">1924–1925</span><div class="note-text">Профессиональный НОТ vs массовое культурно-бытовое движение</div></div>
+    <div class="conn"><span class="from">Челпанов</span><span class="arr">↔</span><span class="to">Корнилов</span><span style="font-size:10px;color:#888">1923–1927</span><div class="note-text">«Марксистская психология»: идеалистическая vs реактологическая программа</div></div>
+  </div>
+</div>
+
+<div class="conn-group personal">
+  <h3>V. Личные связи (дружба, сотрудничество в одной лаборатории) <span style="font-weight:400;color:#666;font-size:12px;">(4 связи)</span></h3>
+  <div class="conn-list">
+    <div class="conn"><span class="from">Сотонин (Казань)</span><span class="arr">↔</span><span class="to">Гастев (ЦИТ, Москва)</span><span style="font-size:10px;color:#888">1920-е</span><div class="note-text">Дружба и идейный обмен по концепциям трудовой установки</div></div>
+    <div class="conn"><span class="from">Бернштейн</span><span class="arr">→</span><span class="to">Биомеханическая лаборатория ЦИТ</span><span style="font-size:10px;color:#888">1922–1925</span><div class="note-text">Физиологическая школа в ЦИТе: физиологический фундамент гастевской методологии</div></div>
+    <div class="conn"><span class="from">Шпильрейн (психотехника)</span><span class="arr">↔</span><span class="to">ЦИТ Гастев</span><span style="font-size:10px;color:#888">1922–1936</span><div class="note-text">Психофизиология труда в координации с лабораторной программой ЦИТ</div></div>
+    <div class="conn"><span class="from">Чахотин (Павлов)</span><span class="arr">→</span><span class="to">ЦИТ + западная теория пропаганды</span><span style="font-size:10px;color:#888">1920–1973</span><div class="note-text">Мост: Павлов → ЦИТ → западная социальная психология / теория воздействия</div></div>
+  </div>
+</div>
+
+<div class="conn-group patron">
+  <h3>VI. Политическое патронство <span style="font-weight:400;color:#666;font-size:12px;">(4 покровительства)</span></h3>
+  <div class="conn-list">
+    <div class="conn"><span class="from">Куйбышев (РКИ→ВСНХ)</span><span class="arr">→</span><span class="to">Кактынь, Бурдянский, группа рационализаторов</span><span style="font-size:10px;color:#888">1923–1934</span><div class="note-text">Политический «зонтик» НОТ-движения 1923–1934</div></div>
+    <div class="conn"><span class="from">Косыгин (СМ СССР)</span><span class="arr">→</span><span class="to">ЦЭМИ-программа Федоренко</span><span style="font-size:10px;color:#888">1965–1980</span><div class="note-text">Реформа 1965 и финансирование СОФЭ</div></div>
+    <div class="conn"><span class="from">Берг (Москва)</span><span class="arr">→</span><span class="to">Глушков (Киев) → ОГАС</span><span style="font-size:10px;color:#888">1959–1979</span><div class="note-text">«Московский покровитель» киевской школы кибернетики через Совет по кибернетике АН СССР</div></div>
+    <div class="conn"><span class="from">Горбачёв (Генсек)</span><span class="arr">←</span><span class="to">Петраков (помощник 1990–1991), Шаталин («500 дней»)</span><span style="font-size:10px;color:#888">1990–1991</span><div class="note-text">ЦЭМИ-генерация в эпицентре политических решений позднего СССР</div></div>
+  </div>
+</div>
+
+<div class="conn-group exporting">
+  <h3>VIII. Экспорт идей на Запад — отечественные корни в западном каноне <span style="font-weight:400;color:#666;font-size:12px;">(12 подтверждённых линий)</span></h3>
+
+  <h4 style="margin:14px 0 6px;color:#444;font-size:13px;">VIII.1. Системная мысль — Богданов и Бернштейн</h4>
+  <div class="conn-list">
+    <div class="conn"><span class="from">А. А. Богданов (Россия, 1912–1928)</span><span class="arr">→</span><span class="to">Л. фон Берталанфи (Австрия→США, 1947–1968)</span><span style="font-size:10px;color:#888">тектология → General System Theory</span><div class="note-text">«Тектология» (т. 1 — 1913, т. 2 — 1917, т. 3 — 1922) предвосхитила Allgemeine Systemlehre Берталанфи на 30 лет. Признана историками науки как протосистемное мышление</div></div>
+    <div class="conn"><span class="from">А. А. Богданов (Россия, 1912–1928)</span><span class="arr">→</span><span class="to">Н. Винер (США, 1948); К. Боулдинг (США, 1956)</span><span style="font-size:10px;color:#888">тектология → кибернетика</span><div class="note-text">Концепции «бирегулятора», обратной связи и подвижного равновесия Богданова — задолго до cybernetics Винера; на Западе осознаётся в 1960-1970-х</div></div>
+    <div class="conn"><span class="from">Н. А. Бернштейн (Россия, 1922–1957)</span><span class="arr">→</span><span class="to">Западная физиология движения и robotic control (1965–1990)</span><span style="font-size:10px;color:#888">«проблема Бернштейна»</span><div class="note-text">«The Co-ordination and Regulation of Movements» переведена 1967; основа западной моторной нейронауки и теории управления многозвенными системами</div></div>
+  </div>
+
+  <h4 style="margin:18px 0 6px;color:#444;font-size:13px;">VIII.2. Экономико-математическая школа 1925–1975</h4>
+  <div class="conn-list">
+    <div class="conn"><span class="from">Н. Д. Кондратьев (Россия, 1925–1928)</span><span class="arr">→</span><span class="to">Й. Шумпетер (Австрия→США, 1939); К. Фримен, К. Перес (1980-е)</span><span style="font-size:10px;color:#888">длинные волны</span><div class="note-text">Шумпетер вводит термин «волны Кондратьева» в Business Cycles (1939); современная неокондратьевская школа развивается на Западе после расстрела автора в СССР 1938 г.</div></div>
+    <div class="conn"><span class="from">Л. В. Канторович (СССР, 1939)</span><span class="arr">→</span><span class="to">Дж. Данциг (США, 1947); все западные Operations Research</span><span style="font-size:10px;color:#888">линейное программирование</span><div class="note-text">«Математические методы организации и планирования производства» (Л., 1939) — за 8 лет до симплекс-метода Данцига; Нобелевская премия Канторовича 1975 (совместно с Купмансом)</div></div>
+    <div class="conn"><span class="from">В. В. Леонтьев (СССР→США, 1905–1999)</span><span class="arr">→</span><span class="to">Input-Output Analysis (США, 1930-е+)</span><span style="font-size:10px;color:#888">межотраслевой баланс</span><div class="note-text">Балансовый метод 1924-1925 (Россия) → эмигрировал 1925 → ИОА в США 1936 → Нобелевская премия 1973; редкий случай переноса автора, не только идеи</div></div>
+  </div>
+
+  <h4 style="margin:18px 0 6px;color:#444;font-size:13px;">VIII.3. Технология, кибернетика и психология 1950–1990</h4>
+  <div class="conn-list">
+    <div class="conn"><span class="from">С. П. Митрофанов (ЛПИ, 1959)</span><span class="arr">→</span><span class="to">J. L. Burbidge (UK, 1975); Cellular Manufacturing (США, 1980-е)</span><span style="font-size:10px;color:#888">групповая технология → GT/CM</span><div class="note-text">Ленинская премия 1959 за метод групповой обработки деталей; Burbidge «The Introduction of Group Technology» (1975) — прямая адаптация; легло в основу ячеистых компоновок TPS</div></div>
+    <div class="conn"><span class="from">В. М. Глушков / ОГАС (СССР, 1962–1982)</span><span class="arr">→</span><span class="to">С. Бир / Project Cybersyn (Чили, 1971–1973)</span><span style="font-size:10px;color:#888">советская сетецентрика — в Латинскую Америку</span><div class="note-text">Cybersyn Сальвадора Альенде разработан с опорой на ОГАС-концепции; единственный случай мирной экспортной реализации советской АСУ-парадигмы (закрыт переворотом 1973 г.)</div></div>
+    <div class="conn"><span class="from">Л. С. Выготский (СССР, 1925–1934)</span><span class="arr">→</span><span class="to">М. Коул, Дж. Верч (США, 1978+) — Sociocultural Theory</span><span style="font-size:10px;color:#888">культурно-историческая психология</span><div class="note-text">«Мышление и речь» (1934) → перевод на английский 1962 → формирование западной школы Activity Theory и Sociocultural Psychology, важной для современного менеджмента знаний и обучения</div></div>
+    <div class="conn"><span class="from">А. В. Чаянов (Россия, 1925)</span><span class="arr">→</span><span class="to">Западная аграрная экономика (1966+)</span><span style="font-size:10px;color:#888">теория крестьянского хозяйства</span><div class="note-text">«The Theory of Peasant Economy» — перевод на английский 1966 (через 29 лет после расстрела автора в СССР); канон в development economics и agricultural studies</div></div>
+  </div>
+
+  <h4 style="margin:18px 0 6px;color:#444;font-size:13px;">🔥 VIII.4. ТОС-предшественники в СССР — Throughput Accounting за 41 год до Голдратта</h4>
+  <div class="conn-list">
+    <div class="conn"><span class="from">Л. В. Канторович (СССР, 1943)</span><span class="arr">→</span><span class="to">Э. Голдратт / Throughput Accounting (1984+)</span><span style="font-size:10px;color:#888">единый показатель throughput, критика локальных оптимумов</span><div class="note-text">Статья «Показатели работы предприятий нуждаются в пересмотре» (1943, не опубликована при жизни, вышла из архива в 1991). Формулирует базовые тезисы Throughput Accounting за 41 год до Голдратта: критика множественности показателей, чистая vs валовая продукция (=throughput), принцип «час узкого места = час всей системы» (на примере кранового оборудования), отказ от локальных оптимумов в пользу глобальной цели</div></div>
+    <div class="conn"><span class="from">А. А. Первозванский (СССР, 1975)</span><span class="arr">→</span><span class="to">Голдратт / Theory of Constraints (1984+)</span><span style="font-size:10px;color:#888">фокусировка на узких местах</span><div class="note-text">«Математические модели в управлении производством» (М., 1975), глава 7 — прямая разработка идеи фокусировки на узких местах за 9 лет до «The Goal» Голдратта</div></div>
+    <div class="conn"><span class="from">В. Е. Португал (СССР, 1972)</span><span class="arr">→</span><span class="to">Голдратт / Critical Chain (1997)</span><span style="font-size:10px;color:#888">многозадачность как причина потерь</span><div class="note-text">Работа 1972 г. о пагубном влиянии многозадачности на производительность проектов — за 25 лет до «Critical Chain» Голдратта. Описывает то же явление: переключение между задачами разрушает поток</div></div>
+  </div>
+
+  <div class="note" style="margin-top:10px;font-size:10.5px;background:#fff0e0;border-left-color:#b8860b;">
+    <strong>Канонический случай парадокса портативности.</strong> Канторович, Первозванский, Португал — представители советской математической школы Госплана/Академии наук. Канторович получил Ленинскую премию 1965 и Нобеля 1975 за линейное программирование, но не за throughput-логику. Статья 1943 г. пролежала в архиве 48 лет (политически опасно — критиковала советские плановые показатели), вышла только в 1991 г. Когда Голдратт «изобретает» Theory of Constraints в 1984, он не знает о Канторовиче. В 2010-х РФ импортирует ТОС как западный продукт через Голдратта, не зная о Канторовиче. В 2012 г. Дэн Тричч публикует статью «Did The Russians Invent the Theory of Constraints?» (перевод на русский 2012, переводчики В. Е. Вальчук и В. Белик) — но до сих пор не вошла в общероссийский управленческий канон.
+  </div>
+
+  <div class="note" style="margin-top:10px;font-size:10.5px;background:#fef7e0;border-left-color:#b8860b;">
+    <strong>Что ещё может встать сюда после верификации:</strong> Гастев / ЦИТ → японский менеджмент 1920-30-х (через переводы) — требует архивной работы по японским изданиям; Азгальдов / квалиметрия → QFD — параллельная разработка, прямую связь нужно установить; Анохин / теория функциональных систем → западная нейронаука поведения — требует разграничения «нейронаука» и «управление». Все три гипотезы требуют первичных источников и пока не включены.
+  </div>
+
+  <div class="note" style="margin-top:14px;font-size:11px;">
+    <strong>🔥 Что говорит этот раздел о парадоксе портативности:</strong> отечественная мысль 1912–1990 регулярно выдавала <em>экспортабельные</em> идеи — тектология стала общей теорией систем, длинные волны Кондратьева — основой эволюционной экономики, линейное программирование — фундаментом OR, групповая технология — клеточным производством, ОГАС — Project Cybersyn. <strong>Корни были.</strong> Но в подавляющем большинстве случаев идея уходила <em>без автора</em>: автор расстрелян, забыт, эмигрировал или переоткрыт на Западе под другим именем. Это и есть оборотная сторона тезиса: «своя школа была — а сохранение как национального канона не получилось».
+  </div>
+</div>
+
+<div class="conn-group bridge">
+  <h3>VII. Институциональные мосты — единые площадки 1920-х <span style="font-weight:400;color:#666;font-size:12px;">(5 узлов-объединителей)</span></h3>
+  <div class="conn-list">
+    <div class="conn"><span class="from">Каплуновский справочник 1925</span><span class="arr">⊕</span><span class="to">ВСЕ школы НОТ + бухучёт + физиология + психотехника + транспорт</span><div class="note-text">4145 записей в один корпус: ранние школы НОТ воспринимались как единое поле</div></div>
+    <div class="conn"><span class="from">Янжул-Либерман 1925</span><span class="arr">⊕</span><span class="to">Психотехника + ЦИТ + социальная школа НОТ + бухучёт</span><div class="note-text">211 авторов: иной срез того же поля, включая зарубежные имена (Мюнстерберг, Тейлор)</div></div>
+    <div class="conn"><span class="from">Институт красной профессуры</span><span class="arr">⊕</span><span class="to">Преображенский, Есманский, теоретики НЭПа</span><div class="note-text">Кадровая кузница 1921–1938; марксистская теоретическая площадка</div></div>
+    <div class="conn"><span class="from">2-я Всероссийская конференция НОТ 1924</span><span class="arr">⊕</span><span class="to">Бурдянский, Гастев, Розмирович, Каплун</span><div class="note-text">Главное межинституциональное событие 1924 года; начало размежевания школ</div></div>
+    <div class="conn"><span class="from">Институт переливания крови Богданова</span><span class="arr">⊕</span><span class="to">Тектология → последняя институциональная площадка Богданова</span><span style="font-size:10px;color:#888">1926–1928</span><div class="note-text">Гибель Богданова 7.04.1928 в эксперименте — конец тектологической школы</div></div>
+  </div>
+</div>
+
+</div>
+
+</section>
+
+<section id="module-patterns" class="module module-patterns hidden">
+<!-- РЕЗЮМЕ -->
+<div class="summary">
+<h2>Ключевые закономерности отечественной управленческой мысли</h2>
+
+<div class="pattern-controls" role="tablist">
+  <button data-pattern-filter="all" class="active">Все закономерности</button>
+  <button data-pattern-filter="1">1. Разлом 1936–1938</button>
+  <button data-pattern-filter="2">2. ЦЭМИ</button>
+  <button data-pattern-filter="3">3. Центры 1920-х</button>
+  <button data-pattern-filter="4">4. Возрождение 1956–1965</button>
+  <button data-pattern-filter="5">5. Соколов и балансы</button>
+  <button data-pattern-filter="6">6. Триада РАН</button>
+  <button data-pattern-filter="7">7. НКТ–ЦИТ</button>
+  <button data-pattern-filter="8">8. Три школы бухучёта</button>
+</div>
+
+<div id="activePatternBanner" class="active-pattern-banner">
+  <div class="label">Закономерность</div>
+  <div class="title" id="activePatternTitle"></div>
+</div>
+
+<h3>1. Трагический разлом 1936–1938</h3>
+<p>В двухлетнем интервале уничтожена значительная часть институциональной памяти раннесоветской НОТ: разгром педологии и психотехники (1936, расстрелы обоих основателей — Шпильрейна 1937 и Розенблюма 1938); ранее ликвидация ИТУ (1932); расстрелы Дрезена, Куйбышева (1935), Кактыня, Бурдянского, Преображенского (все 1937), Гастева (1939), Бухарина и Галагана (1938). Поколение основателей вырезано почти полностью.</p>
+
+<h3>2. Институциональная преемственность через ЦЭМИ</h3>
+<p>Линия Немчинов (1958, ЛЭММ) → Федоренко (1963–1985, ЦЭМИ) → Макаров (1985–2025) обеспечивает 67-летнюю непрерывность экономико-математической школы. Через ЦЭМИ прошли практически все ключевые реформаторы перестройки и 1990-х: Аганбегян, Шаталин, Анчишкин, Львов, Петраков.</p>
+
+<h3>3. Параллельные институциональные центры 1920-х</h3>
+<p>Раннесоветская НОТ не была монолитной — параллельно существовали 7 институтов: ЦИТ (Гастев), ИТУ при РКИ (Розмирович-Дрезен), Институт охраны труда НКТ (Каплун), Психотехническая лаборатория (Шпильрейн), Таганрогский ИНОТ (Есманский), Казанский ИНОТ (Бурдянский), Всеукраинский ИТ (Дунаевский). Концентрация ресурсов в ЦИТе и ликвидация остальных к 1933 году свернула этот плюрализм.</p>
+
+<h3>4. Возрождение 1956–1965</h3>
+<p>Реабилитация Гастева (1956) → создание ЛЭММ Немчинова (1958) → реабилитация кибернетики Бергом (1959) → Ленинская премия 1965 (Канторович, Немчинов, Новожилов) → косыгинская реформа (1965) образуют единый цикл восстановления отечественной школы управления через десятилетие.</p>
+
+<h3>5. Школа Я. В. Соколова и «балансовая школа»</h3>
+<p>Рудановский (1863–1931, естественной смертью) обеспечил историографическую непрерывность бухгалтерской мысли в отличие от Галагана (расстрелян 1938). К 1970–1980-м через работы Я. В. Соколова в академический канон возвращён как Рудановский, так и Галаган.</p>
+
+<h3>6. Постсоветская триада РАН</h3>
+<p>Львов (Отделение экономики РАН, 1996–2007) + Петраков (ИПР РАН, 1990–2014) + Макаров (ЦЭМИ, с 1985) удерживают академический критический дискурс по отношению к курсу реформ 1992 года и сохраняют преемственность с поколением ЦЭМИ-Федоренко.</p>
+
+<h3>7. Двоецентрие НКТ–ЦИТ</h3>
+<p>Каплуновский указатель 1925 года фиксирует, что параллельно с инженерно-педагогическим полюсом ЦИТа существовал медико-гигиенический полюс НКТ (Каплун, ГИОТ, журнал «Гигиена Труда»). Без линии НКТ картина раннесоветской НОТ системно смещена.</p>
+
+<h3>8. Три школы советского бухучёта</h3>
+<p>Балансовая (Рудановский→Галаган), счётная (Сиверс→Блатов) и прикладная (Вызов) ветви — все три попали в Каплуновский справочник 1925, что показывает: бухучёт мыслился частью НОТ-движения, а не отдельной дисциплиной.</p>
+
+<div class="note">
+В графике зафиксированы только те школы и авторы, для которых на 2026-05-31 в проекте «В тени успеха» собраны полные биографии (60 шт.) или развёрнутые атрибуции из master xlsx v14. Двойная заливка периодов отражает наложение фаз. Авторы первой линии (тёмные полосы) — ключевые фигуры школы; авторы второй линии (светлые точки) — участники, упомянутые в библиографических корпусах 1925 года (Янжул-Либерман, Каплун).
+</div>
+</div>
+</section>
+</main>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const ABS_YEAR_START = 1830;   // абсолютные границы данных (с 1832 — Корсаков)
+const ABS_YEAR_END = 2026;
+let YEAR_START = ABS_YEAR_START;  // текущие границы видимой шкалы
+let YEAR_END = ABS_YEAR_END;
+const PX_PER_YEAR = 7;
+const ZOOM_PADDING = 10;        // отступ перед первой активностью при авто-zoom
+
+function yearToX(year) { return (year - YEAR_START) * PX_PER_YEAR; }
+function yearWidth(from, to) { return Math.max((to - from) * PX_PER_YEAR, 4); }
+
+// Минимальный год активности школ конкретной секции (-1 если ничего не найдено)
+function minYearForSection(sectionId) {
+  let min = Infinity;
+  for (const school of SCHOOLS) {
+    if (school.section !== sectionId) continue;
+    for (const p of (school.periods || [])) if (p.from < min) min = p.from;
+    for (const a of (school.authors || [])) if (a.from < min) min = a.from;
+  }
+  return min === Infinity ? -1 : min;
+}
+
+const SECTIONS = [
+  { id: 'foundations', title: 'А. Дореволюционные основы' },
+  { id: 'not', title: 'Б. НОТ 1920-х — четыре школы' },
+  { id: 'early-soviet', title: 'В. Параллельные раннесоветские' },
+  { id: 'economics-1920s', title: 'Г. Экономика 1920-х' },
+  { id: 'post-war', title: 'Д. Послевоенные (кибернетика, ЦЭМИ)' },
+  { id: 'late-soviet', title: 'Е. Позднесоветские' },
+  { id: 'post-soviet', title: 'Ж. Постсоветские' },
+];
+
+const SCHOOLS = [
+  // ============== ОСНОВЫ ==============
+  {
+    section: 'foundations',
+    name: 'Информационные машины Корсакова',
+    kontur: 'uni',
+    meta: 'С. Н. Корсаков — «машины, сравнивающие идеи» на перфокартах (1832)',
+    periods: [
+      { from: 1832, to: 1853, type: 'bloom', label: '«Начертание нового способа…» 1832; перфокарты для поиска и сравнения идей' },
+      { from: 1853, to: 1961, type: 'suppression', label: 'Отвергнут Имп. АН (1832); забыт на ~130 лет' },
+      { from: 1961, to: 2026, type: 'revival', label: 'Переоткрытие: Радовский 1961; Поваров (МИФИ) 1980-е' },
+    ],
+    authors: [
+      { name: 'Корсаков С. Н.', from: 1832, to: 1853, born: 1787, key: true, label: '5 «интеллектуальных машин»; перфокарты, весовые коэффициенты, операции с множествами — предтеча информационного поиска и экспертных систем' },
+      { name: 'Поваров Г. Н. (переоткрытие)', from: 1980, to: 2004, born: 1928, secondary: true, label: 'Кафедра кибернетики МИФИ; вернул Корсакова в научный оборот' },
+    ],
+  },
+  {
+    section: 'foundations',
+    name: 'Русская физиологическая школа',
+    kontur: 'org',
+    meta: 'Сеченов → Данилевский → Павлов → Бернштейн → Анохин',
+    periods: [
+      { from: 1860, to: 1900, type: 'bloom', label: 'Становление (Сеченов)' },
+      { from: 1877, to: 1939, type: 'bloom', label: 'Электрофизиология мозга, физиология труда' },
+      { from: 1950, to: 1956, type: 'suppression', label: '«Павловская сессия» — отстранение Бернштейна' },
+      { from: 1956, to: 2026, type: 'revival', label: 'Возрождение через «Физиологию активности»' },
+    ],
+    authors: [
+      { name: 'Данилевский В. Я.', from: 1874, to: 1939, born: 1852, key: true },
+      { name: 'Бехтерев В. М.', from: 1880, to: 1927, born: 1857, key: true },
+      { name: 'Бернштейн Н. А.', from: 1920, to: 1966, born: 1896, key: true },
+      { name: 'Анохин П. К.', from: 1935, to: 1974, born: 1898, key: true, label: 'Теория функциональных систем: первое определение — 1935; «санкционирующая афферентация» (1935) → «обратная афферентация» (1952) → обратная связь в кибернетике; акцептор результата действия — 1955' },
+      { name: 'Словцов Б. И.', from: 1895, to: 1934, born: 1874, secondary: true, label: 'Янжул-Либерман: 6 refs, физиолог' },
+      { name: 'Ефимов В. В.', from: 1918, to: 1948, born: 1893, secondary: true, label: 'Психофизиология труда; Янжул 7' },
+    ],
+  },
+  {
+    section: 'foundations',
+    name: 'Характерология и эксп. психология',
+    kontur: 'org',
+    meta: 'Бехтерев → Лазурский → Челпанов → Нечаев',
+    periods: [
+      { from: 1900, to: 1917, type: 'bloom', label: 'Расцвет (Психоневрологический ин-т Бехтерева, Психологический ин-т МГУ Челпанова)' },
+      { from: 1923, to: 1956, type: 'suppression', label: 'Челпанов отстранён 1923; разгром педологии 1936' },
+      { from: 1956, to: 2026, type: 'revival', label: 'Возрождение через Теплова, Мерлина, Личко' },
+    ],
+    authors: [
+      { name: 'Лазурский А. Ф.', from: 1900, to: 1917, born: 1874, key: true },
+      { name: 'Челпанов Г. И.', from: 1892, to: 1936, born: 1862, key: true },
+      { name: 'Нечаев А. П.', from: 1900, to: 1948, born: 1870 },
+      { name: 'Озерецкий Н. И.', from: 1910, to: 1955, born: 1893, secondary: true, label: 'Психиатр-педолог; Янжул 7' },
+      { name: 'Левитов Н. Д.', from: 1925, to: 1972, born: 1890, secondary: true, label: 'Психология труда; Янжул 4' },
+    ],
+  },
+  {
+    section: 'foundations',
+    name: 'Тектология (Богданов) + тульский кружок',
+    kontur: 'uni',
+    meta: 'Всеобщая организационная наука; тульский марксистский кружок Богданова → перевод «Капитала» Базарова-Скворцова 1907-1909 → Каприйская школа 1909',
+    periods: [
+      { from: 1893, to: 1900, type: 'bloom', label: '🔥 Тульский кружок Богданова (1890-е) → знакомство с молодым Базаровым (Тульская гимназия)' },
+      { from: 1899, to: 1899, type: 'bloom', label: 'Базаров «Труд производительный и труд, образующий ценность» (СПб, «Народная польза», 3700 экз., 40 коп.) — 25 лет' },
+      { from: 1907, to: 1909, type: 'bloom', label: '🔥 Перевод «Капитала» Маркса: Базаров+Скворцов-Степанов под ред. Богданова (8 томов) — базовый русский перевод, оставлен ВКП(б) 1934-37' },
+      { from: 1908, to: 1909, type: 'bloom', label: 'Сб. «Очерки по философии марксизма» (Базаров «Мистицизм и реализм») → повод для Ленина «Материализм и эмпириокритицизм» 1909' },
+      { from: 1909, to: 1910, type: 'bloom', label: 'Каприйская школа у Горького; группа «Вперёд»: эмпириомонизм, отзовизм, богостроительство' },
+      { from: 1912, to: 1922, type: 'bloom', label: '«Тектология» (3 тома): 1912, 1917, 1922' },
+      { from: 1922, to: 1928, type: 'bloom', label: 'Дискуссии, Институт переливания крови' },
+      { from: 1928, to: 1960, type: 'suppression', label: 'Забвение после гибели Богданова в эксперименте; гибель Базарова 1939 (репрессирован 1930, освобождён 1935)' },
+      { from: 1960, to: 2026, type: 'revival', label: 'Возрождение через теорию систем Берталанфи' },
+    ],
+    authors: [
+      { name: 'Богданов А. А.', from: 1899, to: 1928, born: 1873, key: true, deathEvent: { year: 1928, label: 'Погиб в эксперименте 7.04.1928' } },
+      { name: 'Базаров В. А. (Руднев)', from: 1893, to: 1939, born: 1874, key: true, label: 'Тульский кружок Богданова; перевод «Капитала» 1907-09; дело меньшевиков 1930-31; смерть 16.09.1939' },
+      { name: 'Скворцов-Степанов И. И.', from: 1900, to: 1928, born: 1870, label: 'Соавтор перевода «Капитала» 1907-09' },
+      { name: 'Луначарский А. В.', from: 1900, to: 1933, born: 1875, label: 'Каприйская школа; богостроительство' },
+    ],
+    tall: true,
+  },
+  {
+    section: 'foundations',
+    name: 'Дореволюционная транспортная экономика',
+    kontur: 'eco',
+    meta: 'Чупров → Скворцов → Дубелир',
+    periods: [
+      { from: 1880, to: 1917, type: 'bloom', label: 'Расцвет (Чупров, Витте, тарифное дело)' },
+      { from: 1917, to: 1932, type: 'bloom', label: 'Продолжение в НКПС' },
+      { from: 1932, to: 2026, type: 'suppression', label: 'Растворение в отраслевой ведомственной науке' },
+    ],
+    authors: [
+      { name: 'Савошинский Д.', from: 1910, to: 1930, secondary: true, label: 'Польско-белорусская фамилия; Янжул 4' },
+    ],
+  },
+  {
+    section: 'foundations',
+    name: 'Школа теории резания металлов (Тиме → Глебов → Зорев)',
+    kontur: 'org',
+    meta: 'Русско-советская школа физики резания и оптимальных режимов обработки; «наивыгоднейшее резание» — родной аналог machinability и optimal cutting; методическая инфраструктура стахановского движения в машиностроении',
+    periods: [
+      { from: 1870, to: 1920, type: 'bloom', label: 'Основание русской школы резания: И. А. Тиме (1838–1920, «Сопротивление металлов и дерева резанию» 1870) и К. А. Зворыкин (1861–1928, формула силы резания 1893)' },
+      { from: 1920, to: 1933, type: 'bloom', label: 'Ранняя советская школа резания: Я. Г. Усачёв, А. А. Брикс, А. Н. Челюсткин, Н. И. Резников; экспериментальное нормирование режимов' },
+      { from: 1933, to: 1936, type: 'bloom', label: '🔥 С. Ф. Глебов «Теория наивыгоднейшего резания» (Госмашметиздат, 1933) → «Научные основы наивыгоднейшего резания металлов» (ОНТИ НКТП, 1936) — программная книга стахановского движения; полемика с немецкой теорией режимов М. Кроненберга' },
+      { from: 1935, to: 1955, type: 'bloom', label: 'Институционализация в МГТУ «Станкин» (кафедра резания материалов, Глебов — зав. с 1934); «Механизм пластической деформации при резании» (1949)' },
+      { from: 1956, to: 1980, type: 'bloom', label: 'Следующее поколение: Н. Н. Зорев «Вопросы механики процесса резания металлов» (1956), А. М. Розенберг, Г. И. Грановский — систематизация теории резания' },
+      { from: 1927, to: 1990, type: 'bloom', label: '🔗 Западная параллель: M. Kronenberg «Grundzüge der Zerspanungslehre» (1927), затем англо-американская теория machinability / optimal cutting regimes — та же задача оптимизации режимов, решавшаяся независимо' },
+    ],
+    authors: [
+      { name: 'Тиме И. А.', from: 1870, to: 1920, born: 1838, key: true, label: 'Иван Августович (1838–1920). Основатель русской теории резания; «Сопротивление металлов и дерева резанию» (1870) — первое систематическое исследование' },
+      { name: 'Зворыкин К. А.', from: 1893, to: 1928, born: 1861, label: 'Константин Алексеевич (1861–1928). Формула силы резания (1893); один из основоположников' },
+      { name: 'Беспрозванный И. М.', from: 1911, to: 1952, born: 1884, secondary: true, label: 'Израиль Моисеевич (1884–1952). Один из основоположников теории резания; зав. кафедрой резания МВТУ; Сталинская премия 1943. 🔗 Мост ЦИТ (нормирование, Янжул-1925: 10 refs) ↔ теория резания' },
+      { name: 'Глебов С. Ф. (инженер)', from: 1933, to: 1949, key: true, label: 'Д.т.н., профессор; зав. кафедрой резания МГТУ «Станкин» с 1934. «Наивыгоднейшее резание» 1933/1936 — теоретическое обоснование стахановских рекордов. НЕ путать с С. Ф. Глебовым-балансоведом (НЭП-учёт, см. «Московская бухгалтерская школа НЭП»)' },
+      { name: 'Зорев Н. Н.', from: 1950, to: 1978, born: 1919, label: 'Николай Николаевич. «Механика процесса резания» (1956) — классика следующего поколения' },
+      { name: 'Розенберг А. М., Грановский Г. И.', from: 1945, to: 1980, secondary: true, label: 'Систематизаторы советской теории резания послевоенного поколения' },
+      { name: 'Kronenberg M. (Германия)', from: 1927, to: 1948, born: 1879, west: true, label: 'Автор «Grundzüge der Zerspanungslehre» (1927) — главный западный учебник теории резания; оппонент Глебова в книге 1936' },
+    ],
+    tall: true,
+  },
+  {
+    section: 'foundations',
+    name: 'Теория автоматического регулирования',
+    kontur: 'uni',
+    meta: 'Вышнеградский → Жуковский → Мандельштам → Андронов → Шильников',
+    periods: [
+      { from: 1877, to: 1917, type: 'bloom', label: 'Вышнеградский: франц. статья о регуляторах (1876), «О регуляторах прямого действия» (1877) — сооснование мировой ТАУ параллельно Максвеллу (1868); курс Жуковского (1909)' },
+      { from: 1928, to: 1952, type: 'bloom', label: 'Андронов: автоколебания (1928), «Теория колебаний» (1937), горьковская школа нелинейных колебаний' },
+      { from: 1939, to: 1991, type: 'bloom', label: 'ИАТ АН СССР (1939); ТАУ — несущая дисциплина автоматики и оборонки. ⚑ Контур управления МАШИНАМИ не зачищали — он власти не возражал' },
+      { from: 1963, to: 2026, type: 'bloom', label: 'Динамические системы: глобальные бифуркации (1965–67), «хаос Шильникова» (1970); НИИ ПМК ГГУ' },
+    ],
+    authors: [
+      { name: 'Вышнеградский И. А.', from: 1877, to: 1895, born: 1831, key: true, label: '«О регуляторах прямого действия» (1877) — сооснователь мировой теории автоматического регулирования; позднее министр финансов России' },
+      { name: 'Жуковский Н. Е.', from: 1909, to: 1921, born: 1847, secondary: true, label: 'Курс теории регулирования хода машин (1909)' },
+      { name: 'Мандельштам Л. И.', from: 1918, to: 1944, born: 1879, secondary: true, label: 'Нелинейные колебания; учитель Андронова' },
+      { name: 'Андронов А. А.', from: 1928, to: 1952, born: 1901, key: true, label: 'Автоколебания (1928); «Теория колебаний» (Андронов–Витт–Хайкин, 1937); академик АН СССР (1946); школа в Горьком' },
+      { name: 'Витт А. А.', from: 1928, to: 1938, born: 1902, secondary: true, deathEvent: { year: 1938, label: 'Погиб в заключении' }, label: 'Соавтор «Теории колебаний»; репрессирован — имя снято с 1-го издания (1937)' },
+      { name: 'Хайкин С. Э.', from: 1928, to: 1968, born: 1901, secondary: true, label: 'Соавтор «Теории колебаний»' },
+      { name: 'Шильников Л. П.', from: 1963, to: 2011, born: 1934, secondary: true, label: 'Глобальные бифуркации (1965–67), гомоклинический хаос (1970); НИИ ПМК ГГУ (с 1984 — зав. отделом дифф. уравнений) — общая площадка с горьковской школой АСУ' },
+      { name: 'Maxwell J. C. (Великобритания)', from: 1868, to: 1879, born: 1831, west: true, label: '«On Governors» (1868) — западный сооснователь ТАУ' },
+    ],
+  },
+  {
+    section: 'foundations',
+    name: 'Счётная (петроградская) школа бухучёта',
+    kontur: 'org',
+    meta: 'Сиверс → Блатов',
+    periods: [
+      { from: 1892, to: 1917, type: 'bloom', label: 'Дореволюционный расцвет (Сиверс)' },
+      { from: 1917, to: 1934, type: 'bloom', label: 'Раннесоветский период, полемика с балансовой школой' },
+      { from: 1934, to: 1956, type: 'suppression', label: 'Идеологическая критика «буржуазной» теории счетов' },
+      { from: 1956, to: 2026, type: 'revival', label: 'Реабилитация через школу Я. В. Соколова' },
+    ],
+    authors: [
+      { name: 'Сиверс Е. Е.', from: 1892, to: 1917, born: 1852 },
+    ],
+  },
+
+  {
+    section: 'foundations',
+    name: 'Естественные производительные силы (КЕПС → СОПС)',
+    kontur: 'eco',
+    meta: 'Вернадский — первая в мире плановая инвентаризация ресурсной базы страны; методическая подложка ГОЭЛРО и размещения производительных сил',
+    periods: [
+      { from: 1915, to: 1917, type: 'bloom', label: '21.01.1915 заявление Вернадского в Физмат-отделении АН (подписи Андрусова, Голицына, Карпинского, Курнакова); 04.02.1915 Общее собрание АН учреждает комиссию, Вернадский возглавляет Временное бюро; 11.10.1915 первое заседание (56 участников): Вернадский — председатель Совета, Ферсман — учёный секретарь; 1916 — 13 выпусков «Материалов», создан отдел энергетики' },
+      { from: 1917, to: 1930, type: 'bloom', label: 'Расцвет: 139 специалистов, 40–50 экспедиций в год; из отделов КЕПС выросли 14 НИИ, 3 лаборатории и музей (Радиевый, Почвенный им. Докучаева, Гидрологический, Институт географии)' },
+      { from: 1930, to: 1953, type: 'bloom', label: '02.10.1930 реорганизация в СОПС: ресурсная база пятилеток, мобилизация восточных районов в войну, план преобразования природы (Пост. №3960 от 20.10.1948)' },
+      { from: 1953, to: 1962, type: 'suppression', label: 'Свёртывание прикладной программы: ликвидированы 570 лесозащитных станций; 08.02.1962 Пост. №138 отменяет Пост. №3960' },
+      { from: 1962, to: 2026, type: 'bloom', label: 'С 1960 СОПС в системе Госплана — генеральные схемы размещения производительных сил; сегодня — подразделение ВАВТ Минэкономразвития' },
+    ],
+    authors: [
+      { name: 'Вернадский В. И.', from: 1915, to: 1945, born: 1863, key: true, label: 'Инициатор КЕПС, руководитель (с перерывами) до 1930. Определение естественных производительных сил: живая природа, источники энергии, недра. 473 научные работы' },
+      { name: 'Ферсман А. Е.', from: 1915, to: 1945, born: 1883, key: true, label: 'Учёный секретарь КЕПС с 11.10.1915 — организационное ядро комиссии. Академик 1919, вице-президент АН СССР 1927–1929. Практический выход КЕПС: апатиты Хибин и медно-никелевые руды Мончегорска — две отрасли с нуля; Ильменский заповедник 1920, Институт геохимии 1932' },
+      { name: 'Карпинский А. П.', from: 1915, to: 1936, born: 1847, key: true, label: 'Первый выборный президент Академии наук 1917–1936 (избран 15.05.1917 почти единогласно). Директор Геолкома 1885–1903. Подписант заявления 21.01.1915 — его административный вес провёл инициативу за две недели' },
+      { name: 'Курнаков Н. С.', from: 1915, to: 1941, born: 1860, label: 'Подписант заявления 21.01.1915; создатель физико-химического анализа. Директор Института физико-химического анализа 1918–1934, выросшего из отдела КЕПС → ИОНХ РАН им. Курнакова работает сегодня' },
+      { name: 'Прянишников Д. Н.', from: 1915, to: 1948, secondary: true, label: 'Член КЕПС; затем в первом составе Госплановой комиссии 1921' },
+    ],
+  },
+  {
+    section: 'foundations',
+    name: 'Школа МВТУ: Гриневецкий → Кирш',
+    kontur: 'org',
+    meta: 'Московская теплотехническая и инженерно-организационная школа; «Послевоенные перспективы русской промышленности» (написана 1918, издана Харьков 1919) — инженерная конструкция будущего плана ГОЭЛРО',
+    periods: [
+      { from: 1900, to: 1914, type: 'bloom', label: 'Гриневецкий и Кирш формируют московскую теплотехническую школу; методики расчёта паровых котлов, паровых машин и ДВС' },
+      { from: 1914, to: 1919, type: 'bloom', label: '1914 — директор МВТУ, система подготовки инженеров, по которой учится всё поколение конструкторов; 1918 — пишет в Москве «Послевоенные перспективы русской промышленности» (7 этапов возрождения экономики); летом уходит в отставку и уезжает в Харьков, где книга выходит в 1919' },
+      { from: 1920, to: 1935, type: 'bloom', label: 'Наработки прямо ложатся в план ГОЭЛРО и пятилетки: районные электростанции (Шатурская, Волховская, Свирская, Земо-Авчальская), сверхмагистрализация, Турксиб, сдвиг промышленности на Восток, комбинаты' },
+      { from: 1919, to: 1921, type: 'suppression', label: '🔥 Школа обезглавлена за 9 месяцев и не репрессией: Гриневецкий умирает 27.03.1919 в Екатеринодаре от сыпного тифа, Кирш — 13.12.1919 в Москве от него же, в 47 и 42 года' },
+      { from: 1921, to: 1990, type: 'bloom', label: 'Инженерная часть наследия сохранена формой: в 1921 учреждён Теплотехнический институт имени профессоров В. И. Гриневецкого и К. В. Кирша (ныне ВТИ)' },
+      { from: 1919, to: 1990, type: 'suppression', label: 'Управленческая часть наследия имени не получила: авторство конструкции плана переходит к институтам, книга 1918 года читается как «буржуазная» — Гриневецкий вытеснен оценкой, а не забыт' },
+      { from: 1990, to: 2026, type: 'revival', label: 'Возвращение через историографию ГОЭЛРО; Кржижановский в статье «К десятилетию ГОЭЛРО» (1930) называет Гриневецкого и Баллода двумя обязательными для плановика книгами' },
+    ],
+    authors: [
+      { name: 'Гриневецкий В. И.', from: 1900, to: 1919, born: 1871, key: true, label: 'Профессор-теплотехник, директор МВТУ 1914–1918; основатель московской школы теплотехники. План 1918 (изд. Харьков, 1919; 2-е изд. М., 1922 с предисл. В. Н. Сарабьянова): электрификация → транспорт → техперевооружение → производительность → защита рынка → ёмкость рынка → инвестиции. Требование специализации, нормализации и массовой фабрикации' },
+      { name: 'Кирш К. В.', from: 1901, to: 1919, born: 1877, key: true, label: 'Карл Васильевич (1877–1919). ИМТУ 1901: лаборант у Гриневецкого → зав. лабораторией паровых котлов 1910 → адъюнкт-профессор 1915. Метод расчёта паровых котлов (1907) — основа отечественных тепловых расчётов котельных агрегатов' },
+      { name: 'Баллод К. (Германия/Латвия)', from: 1898, to: 1931, born: 1864, west: true, label: '«Государство будущего» (Атлантикус, 1898; рус. изд. 1906 и 1920) — расчётная модель организованной экономики; в плане ГОЭЛРО есть раздел «Германский проект профессора К. Баллода»; в 1920 приглашён в Москву консультировать' },
+    ],
+  },
+
+  // ============== НОТ 1920-х ==============
+  {
+    section: 'not',
+    name: 'Лабораторная школа (ЦИТ)',
+    kontur: 'org',
+    meta: 'Гастев — трудовая установка, биомеханика',
+    periods: [
+      { from: 1920, to: 1938, type: 'bloom', label: 'Расцвет ЦИТ' },
+      { from: 1938, to: 1956, type: 'suppression', label: 'Расстрел Гастева 1939; ликвидация ЦИТ 1940' },
+      { from: 1956, to: 2026, type: 'revival', label: 'Реабилитация Гастева, переиздания трудов' },
+    ],
+    authors: [
+      { name: 'Гастев А. К.', from: 1908, to: 1939, born: 1882, key: true, deathEvent: { year: 1939, label: 'Расстрелян 15.04.1939' } },
+      { name: 'Бернштейн Н. А. (биомеханика 1922–1925)', from: 1922, to: 1925, born: 1896 },
+      { name: 'Чахотин С. С.', from: 1908, to: 1973, born: 1883 },
+      { name: 'Рудаков М.', from: 1922, to: 1935, secondary: true, label: 'Янжул 9 refs' },
+      { name: 'Беспрозванный И. М.', from: 1922, to: 1935, secondary: true, label: 'Янжул 10 refs' },
+      { name: 'Хлебников Д. Н.', from: 1922, to: 1935, secondary: true, label: 'Янжул 6 refs' },
+      { name: 'Давыдов Ф. П.', from: 1923, to: 1936, secondary: true, label: 'Янжул 6 refs' },
+      { name: 'Тиличеев Ю.', from: 1922, to: 1935, secondary: true, label: 'Янжул 4 refs' },
+      { name: 'Тейлор Ф. У. (США)', from: 1900, to: 1915, born: 1856, west: true, label: 'Источник заимствования' },
+      { name: 'Эмерсон Г. (США)', from: 1908, to: 1925, born: 1853, west: true, label: 'Источник заимствования' },
+    ],
+    tall: true,
+  },
+  {
+    section: 'not',
+    name: 'Производственная школа (ИТУ при РКИ)',
+    kontur: 'org',
+    meta: 'Розмирович — Дрезен — Дунаевский',
+    periods: [
+      { from: 1922, to: 1932, type: 'bloom', label: 'Институт техники управления (ИТУ)' },
+      { from: 1932, to: 1937, type: 'suppression', label: 'Ликвидация ИТУ 1932' },
+      { from: 1937, to: 1956, type: 'suppression', label: 'Расстрел Дрезена 1937' },
+      { from: 1956, to: 2026, type: 'revival', label: 'Реабилитация, постсоветское изучение' },
+    ],
+    authors: [
+      { name: 'Розмирович Е. Ф.', from: 1917, to: 1953, born: 1886, key: true },
+      { name: 'Дрезен Э. К.', from: 1922, to: 1937, born: 1892, key: true, deathEvent: { year: 1937, label: 'Расстрелян' } },
+      { name: 'Дунаевский Ф. Р. (ВСУИТ Харьков)', from: 1922, to: 1935 },
+      { name: 'Икономов Н.', from: 1922, to: 1935, secondary: true, label: 'Янжул 4' },
+      { name: 'Файоль А. (Франция)', from: 1900, to: 1925, born: 1841, west: true, label: 'Источник заимствования' },
+    ],
+  },
+  {
+    section: 'not',
+    name: 'Социальная школа НОТ',
+    kontur: 'org',
+    meta: 'Витке — социальная трактовка; Ерманский — физиол. оптимум',
+    periods: [
+      { from: 1922, to: 1928, type: 'bloom', label: 'Расцвет' },
+      { from: 1924, to: 1929, type: 'bloom', label: 'Полемика Витке-Розмирович (HR vs scientific mgmt)' },
+      { from: 1930, to: 1956, type: 'suppression', label: 'Вытеснение, кампания против «механистов»' },
+      { from: 1965, to: 2026, type: 'revival', label: 'Возвращение через социологию управления' },
+    ],
+    authors: [
+      { name: 'Витке Н. А.', from: 1920, to: 1930, born: 1893, key: true },
+      { name: 'Ерманский О. А.', from: 1918, to: 1941, born: 1867, key: true },
+      { name: 'Майзельс-Рафимов Р.', from: 1920, to: 1932, secondary: true, label: 'Янжул 7 refs' },
+      { name: 'Архангельский Н.', from: 1920, to: 1932, secondary: true, label: 'Янжул 4' },
+      { name: 'Стрельбицкий С. Д. («Администратор», 1923)', from: 1920, to: 1934, secondary: true, label: 'человеческие отношения, круг Витке' },
+    ],
+  },
+  {
+    section: 'not',
+    name: 'Культурно-бытовая школа',
+    kontur: 'org',
+    meta: 'Лига «Время» Керженцева; Главполитпросвет Крупской',
+    periods: [
+      { from: 1923, to: 1928, type: 'bloom', label: 'Лига «Время» (1923-1925), журнал «Время»' },
+      { from: 1928, to: 1956, type: 'suppression', label: 'Затухание, идеологизация' },
+      { from: 1956, to: 2026, type: 'revival', label: 'Реабилитация через переиздания' },
+    ],
+    authors: [
+      { name: 'Керженцев П. М.', from: 1917, to: 1940, born: 1881, key: true },
+      { name: 'Крупская Н. К.', from: 1898, to: 1939, born: 1869, key: true },
+      { name: 'Пиолунковский М.', from: 1923, to: 1930, secondary: true, label: 'Польская фамилия; Янжул 4' },
+      { name: 'Брагинский Л. И.', from: 1923, to: 1933, secondary: true, label: 'Янжул 5' },
+    ],
+  },
+
+  // ============== ПАРАЛЛЕЛЬНЫЕ РАННЕСОВЕТСКИЕ ==============
+  {
+    section: 'early-soviet',
+    name: 'Психотехника',
+    kontur: 'org',
+    meta: 'Шпильрейн · Розенблюм → Геллерштейн · Платонов',
+    periods: [
+      { from: 1921, to: 1936, type: 'bloom', label: 'Психотехническая лаборатория ИОТ НКТ (Шпильрейн); секции профотбора в ВУИТ (Харьков) и ИНОТ' },
+      { from: 1936, to: 1948, type: 'suppression', label: 'Постановление о педологии 1936; расстрел Шпильрейна 1937 и Розенблюма 1938; арест Геллерштейна 1948 — обезглавлены ДВА основателя' },
+      { from: 1950, to: 2026, type: 'revival', label: 'Переоткрытие как инженерная психология и психология труда: Платонов (авиац. психология), Геллерштейн' },
+    ],
+    authors: [
+      { name: 'Шпильрейн И. Н.', from: 1922, to: 1937, born: 1891, key: true, deathEvent: { year: 1937, label: 'Расстрелян' } },
+      { name: 'Розенблюм А. И. (ВУИТ, профотбор)', from: 1922, to: 1938, born: 1900, key: true, deathEvent: { year: 1938, label: 'Расстрелян' }, label: 'Основатель психотехники; соавтор А. Н. Леонтьева 1935' },
+      { name: 'Геллерштейн С. Г.', from: 1922, to: 1967, born: 1896, key: true },
+      { name: 'Платонов К. К. (мост к инж. психологии)', from: 1930, to: 1984, born: 1906, key: true, label: 'Психотехник ГАЗ/ЧТЗ 1930-е → основатель советской авиац. психологии; «выживший», переоткрывший дисциплину' },
+      { name: 'Кекчеев К. Х.', from: 1920, to: 1960 },
+      { name: 'Сыркин Л. Н. (ВУИТ, тестология)', from: 1923, to: 1936, secondary: true, label: 'Всеукраинский ИТ Дунаевского' },
+      { name: 'Юровская М. А. (Казанский ИНОТ)', from: 1922, to: 1936, secondary: true },
+      { name: 'Василейский С. М. (психология изобретательства → предтеча ТРИЗ)', from: 1922, to: 1936, secondary: true },
+      { name: 'Бабин-Корень Б.', from: 1918, to: 1932, secondary: true, label: 'Янжул 7 refs' },
+      { name: 'Бехтерев В. М. (психотехн. сторона)', from: 1922, to: 1927, born: 1857, secondary: true, label: 'Янжул 7 refs' },
+      { name: 'Мюнстерберг Г. (Германия)', from: 1900, to: 1916, born: 1863, west: true, label: 'Источник; Янжул 7' },
+    ],
+  },
+  {
+    section: 'early-soviet',
+    name: 'Гигиена труда (НКТ–ГИОТ)',
+    kontur: 'org',
+    meta: 'Каплун — параллельный ЦИТу полюс',
+    periods: [
+      { from: 1918, to: 1933, type: 'bloom', label: 'НКТ (1918-1933), ГИОТ, журнал «Гигиена Труда» (с 1923), Указатель Каплуна 1925' },
+      { from: 1933, to: 1956, type: 'suppression', label: 'Ликвидация НКТ 1933; смерть Каплуна ~1943' },
+      { from: 1956, to: 2026, type: 'revival', label: 'Возвращение через гигиеническую традицию' },
+    ],
+    authors: [
+      { name: 'Каплун С. И.', from: 1918, to: 1943, born: 1897, key: true },
+      { name: 'Вирениус А. С.', from: 1890, to: 1934, secondary: true, label: 'Каплун-1925: 13 refs' },
+      { name: 'Богословский С. М.', from: 1900, to: 1934, secondary: true, label: 'Каплун-1925: 5 refs' },
+    ],
+  },
+  {
+    section: 'early-soviet',
+    name: 'Балансовая школа бухучёта',
+    kontur: 'org',
+    meta: 'Лунский — Рудановский — Галаган (московская балансовая школа)',
+    periods: [
+      { from: 1913, to: 1931, type: 'bloom', label: 'Расцвет (Лунский, Рудановский, Галаган)' },
+      { from: 1931, to: 1938, type: 'suppression', label: 'Идеологическая критика; суд 1931 и смерть Галагана на свободе 1938; смерть Рудановского 1931' },
+      { from: 1956, to: 2026, type: 'revival', label: 'Школа Я. В. Соколова: Рудановский в каноне' },
+    ],
+    authors: [
+      { name: 'Лунский Н. С.', from: 1900, to: 1928, born: 1867, key: true },
+      { name: 'Рудановский А. П.', from: 1893, to: 1931, born: 1863, key: true },
+      { name: 'Галаган А. М.', from: 1907, to: 1938, born: 1879, key: true, deathEvent: { year: 1938, label: 'Умер на свободе (суд 1931)' } },
+      { name: 'Вызов Л. А.', from: 1900, to: 1934, born: 1865 },
+      { name: 'Петкевич И. Ю.', from: 1910, to: 1932, secondary: true, label: 'Янжул 5' },
+      { name: 'Зенькович В. А.', from: 1910, to: 1930, secondary: true, label: 'Янжул 5' },
+      { name: 'Торбек Г.', from: 1920, to: 1935, secondary: true, label: 'Нидерландская фамилия; Янжул 4' },
+      { name: 'Беста Ф. (Венеция)', from: 1880, to: 1923, born: 1845, west: true, label: 'Учитель Галагана' },
+      { name: 'Шер И. Ф. (Швейцария)', from: 1880, to: 1924, born: 1846, west: true, label: 'Источник для Рудановского' },
+    ],
+    tall: true,
+  },
+  {
+    section: 'early-soviet',
+    name: 'Таганрогский ИНОТ',
+    kontur: 'org',
+    meta: 'Есманский — провинциальная НОТ',
+    periods: [
+      { from: 1920, to: 1924, type: 'bloom', label: 'Расцвет ТИНОП/ТИНОТ' },
+      { from: 1924, to: 1926, type: 'suppression', label: 'Уход Есманского; ликвидация' },
+      { from: 1990, to: 2026, type: 'revival', label: 'Возвращение в постсоветской историографии' },
+    ],
+    authors: [
+      { name: 'Есманский П. М.', from: 1917, to: 1933, born: 1881, key: true },
+    ],
+  },
+  {
+    section: 'early-soviet',
+    name: 'Казанский ИНОТ',
+    kontur: 'org',
+    meta: 'Бурдянский — Сотонин (гуманитарная линия)',
+    periods: [
+      { from: 1921, to: 1925, type: 'bloom', label: 'Расцвет' },
+      { from: 1924, to: 1938, type: 'suppression', label: 'Миграция в Москву; расстрел Бурдянского 27.09.1938' },
+      { from: 1990, to: 2026, type: 'revival', label: 'Возвращение в постсоветский научный оборот' },
+    ],
+    authors: [
+      { name: 'Бурдянский И. М.', from: 1921, to: 1938, born: 1895, key: true, deathEvent: { year: 1938, label: 'Расстрелян 27.09.1938' } },
+      { name: 'Сотонин К. И.', from: 1918, to: 1944, born: 1893, key: true },
+    ],
+  },
+
+  {
+    section: 'early-soviet',
+    name: 'Поточно-конвейерное проектирование (Госпроектстрой)',
+    kontur: 'org',
+    meta: 'Кан → Скримджер → Цветаев: проектирование как стандартизованное производство, а не творчество. Гражданская ветка — Стандартгорпроект Эрнста Мая',
+    periods: [
+      { from: 1929, to: 1930, type: 'bloom', label: '08.05.1929 контракт с бюро Albert Kahn Inc. на Сталинградский тракторный (130 тыс. $); 09.01.1930 общий контракт со Стройобъединением ВСНХ — Кан главный проектировщик и консультант ВСНХ' },
+      { from: 1930, to: 1932, type: 'bloom', label: '🔥 25–27 американских инженеров и 300→600 отечественных в Большом Черкасском переулке (бюро на месте ведут брат архитектора Мориц Кан и Скримджер, сам Альберт Кан руководит из Детройта); за 2 года 521 завод — треть предприятий первой пятилетки (ГАЗ, Магнитка, Кузнецк, Уралмаш, СТЗ, ХТЗ, ЧТЗ). Сроки проектирования 120–180 → 15–20 дней, стройки 18–24 → 3–5 месяцев' },
+      { from: 1930, to: 1933, type: 'bloom', label: 'Гражданская ветка: Эрнст Май и 23 архитектора, проектное бюро Цекомбанка → Стандартгорпроект; около 20 новых городов (Магнитогорск, Нижний Тагил, Новокузнецк); всего по таким договорам ~200 зарубежных проектировщиков' },
+      { from: 1931, to: 1932, type: 'bloom', label: '🔥 Тираж метода: 22.03.1931 приказ ВСНХ №158 — Госпроектстрой-2 создан только по накоплении «критической массы» обученных; 26.11.1931 реформа всех проектных институтов; 1932 — Машиностройпроект, Химпроект, Вузстройпроект, Сантехпроект, Водоканалпроект, Промтранспроект' },
+      { from: 1933, to: 1960, type: 'suppression', label: '🔥 Гражданская ветка сворачивается: контракт Мая не продлён, бригада уезжает (Май — в Британскую Восточную Африку). Промышленная ветка остаётся — разница не в методе, а в том, достался ли ему институт-носитель' },
+      { from: 1932, to: 1960, type: 'bloom', label: '1932 — учебник В. Д. Цветаева «Современная фабрично-заводская архитектура»: метод закреплён в отечественном учебнике за два года. Проверка эвакуацией 1941 — около 3500 перевезённых и перезапущенных заводов' },
+      { from: 1960, to: 2026, type: 'bloom', label: '«Растворение в инструменте»: метод живёт в отраслевых ГИПРО и типовом проектировании, но как школа в отечественной историографии почти не звучит' },
+    ],
+    authors: [
+      { name: 'Кан Альберт (США)', from: 1929, to: 1932, born: 1869, west: true, key: true, label: 'Albert Kahn (21.03.1869, Раунен — 08.12.1942, Детройт). «Отец промышленного Детройта»; фирма с 1895, к 1938 проектирует 19 % всех промышленных объектов США, 127 объектов для GM, всего 2000+ предприятий. Метод: от универсального стандартного объёма — к размещению любой технологии. Работой в Москве руководил из Детройта' },
+      { name: 'Май Эрнст (Германия)', from: 1930, to: 1933, born: 1886, west: true, key: true, label: 'Ernst May (1886, Франкфурт — 1970, Гамбург). Учился у Раймонда Анвина; «Новый Франкфурт» 1925–1930 (12 000 домов по «Кристаллу», до 15 000 по англ. источникам) — там же «франкфуртская кухня» Шютте-Лихоцки, спроектированная по хронометражу. Контракт от 15.07.1930 обязывает издавать журнал и брать на практику не менее 50 студентов. После 1933 — Британская Восточная Африка, с 1954 управление планирования Гамбурга' },
+      { name: 'Скримджер Джордж К. (США)', from: 1930, to: 1932, west: true, key: true, label: 'George K. Scrymgeour, инженер бюро Albert Kahn Associates; председатель Строительной комиссии ВСНХ и руководитель Госпроектстроя. «К концу второго года мы контролировали из Москвы и филиалов… работу трёх тысяч архитекторов… проектирование зданий общей стоимостью 417 миллионов рублей». Годы жизни не установлены' },
+      { name: 'Сваджиян Л. А. (США)', from: 1930, to: 1932, west: true, secondary: true, label: 'Руководитель строительства ХТЗ по принципу River Rouge: завод строит сам себя, первым запускается инструментальный цех' },
+      { name: 'Цветаев В. Д.', from: 1930, to: 1940, key: true, label: 'Работал вместе с Каном; учебник «Современная фабрично-заводская архитектура» (1932) — систематизация метода для отечественных строительных ВУЗов' },
+    ],
+    tall: true,
+  },
+  {
+    section: 'early-soviet',
+    name: 'Промысловая кооперация (артели)',
+    kontur: 'eco',
+    meta: 'Союз промысловой кооперации: 33 444 позиции номенклатуры против 9 490 у Госплана; собственные ВУЗ, 21 ссуз, 100 КБ, 2 НИИ, издательство КОИЗ',
+    periods: [
+      { from: 1932, to: 1941, type: 'bloom', label: '23.07.1932 «О перестройке работы и организации форм промкооперации»: продажа на рынке по рыночным ценам, отмена централизованных обязательных заказов, самостоятельное распоряжение средствами; 08.08.1933 Положение о Союзе; 17.08.1936 финансирование через Торгбанк, ставка ≤3 % годовых' },
+      { from: 1941, to: 1950, type: 'suppression', label: 'Деятельность Союза приостановлена на войну и восстановление' },
+      { from: 1950, to: 1956, type: 'bloom', label: 'Возобновление: Высшая школа промысловой кооперации (с 1954 факультет инженеров-механиков), 21 ссуз, 100 КБ, 22 лаборатории, 2 НИИ, около 150 тыс. ИТР; КОИЗ выпускает 513 книг тиражом свыше 4 млн экз. за 1951–1955' },
+      { from: 1956, to: 1960, type: 'suppression', label: '🔥 14.04.1956 «О реорганизации промысловой кооперации» — предприятия передаются государству безвозмездно; 24.09.1960 «Об упразднении промысловой кооперации» (РСФСР)' },
+      { from: 1960, to: 1988, type: 'suppression', label: 'Слой производственной инициативы вытолкнут в теневую экономику («цеховики»); дефицит ширпотреба нарастает до пика 1980-х' },
+      { from: 1988, to: 2026, type: 'revival', label: 'Закон о кооперации 1988 и постсоветское малое предпринимательство — возвращение формы без её институтов знания' },
+    ],
+    authors: [
+      { name: 'Алфеевский С. А.', from: 1923, to: 1930, label: '«Кустарная и мелкая промышленность и промысловая кооперация» (1923) — экономика кустарного слоя накануне оформления системы артелей' },
+      { name: 'Бебешин В. А.', from: 1929, to: 1935, label: '«Сапожный промысел. Руководство для кустарей» (1929) — методическая литература для кустаря: расчёт, нормирование, пять ступеней ремесла' },
+    ],
+  },
+
+  // ============== ЭКОНОМИКА 1920-х ==============
+  {
+    section: 'economics-1920s',
+    name: 'Бухаринская линия НЭПа',
+    kontur: 'eco',
+    meta: '«Врастание в социализм», умеренные темпы',
+    periods: [
+      { from: 1922, to: 1929, type: 'bloom', label: 'Расцвет (главред «Правды», Коминтерн)' },
+      { from: 1929, to: 1937, type: 'suppression', label: '«Правый уклон»: вывод из Политбюро 1929' },
+      { from: 1937, to: 1988, type: 'suppression', label: 'Арест 1937, расстрел 1938' },
+      { from: 1988, to: 2026, type: 'revival', label: 'Реабилитация 1988, переиздания трудов' },
+    ],
+    authors: [
+      { name: 'Бухарин Н. И.', from: 1906, to: 1938, born: 1888, key: true, deathEvent: { year: 1938, label: 'Расстрелян 15.03.1938' } },
+    ],
+  },
+  {
+    section: 'economics-1920s',
+    name: 'Преображенская линия НЭПа',
+    kontur: 'eco',
+    meta: '«Первоначальное соц. накопление», форсирование',
+    periods: [
+      { from: 1924, to: 1927, type: 'bloom', label: 'Полемика с Бухариным, ИКП, «Новая экономика» 1926' },
+      { from: 1927, to: 1937, type: 'suppression', label: 'Исключение из партии (XV съезд 1927)' },
+      { from: 1937, to: 1988, type: 'suppression', label: 'Расстрел 1937' },
+      { from: 1988, to: 2026, type: 'revival', label: 'Реабилитация 1988' },
+    ],
+    authors: [
+      { name: 'Преображенский Е. А.', from: 1903, to: 1937, born: 1886, key: true, deathEvent: { year: 1937, label: 'Расстрелян 13.07.1937' } },
+    ],
+  },
+  {
+    section: 'economics-1920s',
+    name: 'Плановое дело (Госплан, ВСНХ)',
+    kontur: 'eco',
+    meta: 'ГОЭЛРО → пятилетки',
+    periods: [
+      { from: 1920, to: 1934, type: 'bloom', label: 'ГОЭЛРО 1920, Госплан, первая пятилетка' },
+      { from: 1934, to: 1956, type: 'suppression', label: 'Смерть Куйбышева 1935; расстрел Кактыня 1937' },
+      { from: 1956, to: 1991, type: 'bloom', label: 'Продолжение плановой работы' },
+    ],
+    authors: [
+      { name: 'Кржижановский Г. М.', from: 1893, to: 1959, born: 1872, key: true },
+      { name: 'Струмилин С. Г.', from: 1899, to: 1974, born: 1877, key: true },
+      { name: 'Куйбышев В. В.', from: 1904, to: 1935, born: 1888, deathEvent: { year: 1935, label: 'Смерть 25.01.1935 (спорно)' } },
+      { name: 'Кактынь А. М.', from: 1916, to: 1937, born: 1893, deathEvent: { year: 1937, label: 'Расстрелян' } },
+    ],
+  },
+  {
+    section: 'economics-1920s',
+    name: 'Московская бухгалтерская школа НЭП',
+    kontur: 'org',
+    meta: 'Кипарисов (ред. «Счетоводства») — Галаган — Глебов — Бахчисарайцев — Гуляев vs балансовая теория Рудановского',
+    periods: [
+      { from: 1916, to: 1923, type: 'bloom', label: 'Дореволюционный задел: Галаган учебники 1916-17; Рудановский «Общая теория учёта» 1912' },
+      { from: 1923, to: 1923, type: 'bloom', label: '🔥 04.03.1923 — создан ОУХД при Русском техническом обществе (Кипарисов, Галаган, Глебов, Бахчисарайцев, Гуляев); журнал «Счетоводство»' },
+      { from: 1923, to: 1925, type: 'bloom', label: '🔥 Дискуссия Глебов–Рудановский: пересчёт в червонцах vs твёрдые балансы (НЭП-гиперинфляция)' },
+      { from: 1923, to: 1924, type: 'bloom', label: 'Глебов «Калькуляция и учёт в условиях падающей валюты» 1-е и 2-е изд.' },
+      { from: 1924, to: 1924, type: 'bloom', label: 'Денежная реформа Сокольникова — стабилизация червонца' },
+      { from: 1929, to: 1938, type: 'suppression', label: 'Закрытие «Счетоводства» (нач. 1930-х); смерть Рудановского 1934; смерть Галагана май 1938' },
+      { from: 1956, to: 1956, type: 'bloom', label: 'Кипарисов дожил до 1956 (83 года) — редкий случай выживания' },
+    ],
+    authors: [
+      { name: 'Рудановский А. П.', from: 1900, to: 1934, born: 1863, key: true, label: 'Балансовая теория; «твёрдые реалисты»; главный оппонент Глебова' },
+      { name: 'Кипарисов Н. А.', from: 1900, to: 1956, born: 1873, key: true, label: 'Редактор «Счетоводства» — институциональный лидер школы' },
+      { name: 'Галаган А. М.', from: 1916, to: 1938, born: 1879, key: true, label: 'Ученик Рудановского → оппонент; д.э.н.; погиб 1938' },
+      { name: 'Глебов С. Ф. (балансовед)', from: 1920, to: 1926, label: 'Лидер «думающих» реалистов; пересчёт в твёрдой валюте' },
+      { name: 'Бахчисарайцев Г. А.', from: 1923, to: 1929, label: 'Соратник по ОУХД РТО' },
+      { name: 'Гуляев А. И.', from: 1923, to: 1929, label: 'Член-учредитель ОУХД РТО' },
+      { name: 'Бызов Л. А.', from: 1920, to: 1942, born: 1886, label: 'Балансоведение как НОТ-методология; параллельная ветка (ВСНХ-Госплан)' },
+    ],
+    tall: true,
+  },
+
+  {
+    section: 'economics-1920s',
+    name: 'Генетики: план как баланс (Кондратьев — Громан — Базаров)',
+    kontur: 'eco',
+    meta: 'План как регистрирующий баланс и экстраполяция трендов — против телеологов (Кржижановский, Струмилин, Милютин): плана как цели',
+    periods: [
+      { from: 1920, to: 1928, type: 'bloom', label: 'Конъюнктурный институт; дискуссия о сути плана: «естественный» рост и равновесие против целевого развития. Струмилин: спор идёт о примате генетики или телеологии и «чреват весьма немаловажными практическими последствиями»' },
+      { from: 1925, to: 1928, type: 'bloom', label: 'Длинные волны Кондратьева (50–60 лет) — отечественная теория цикла мирового уровня' },
+      { from: 1928, to: 1938, type: 'suppression', label: 'Победа телеологов: оценки генетиков систематически занижали фактический рост, а план ГОЭЛРО доказал целевую модель на практике. Дело ТКП 1930 (Кондратьев); дело «Союзного бюро меньшевиков» 1931 (Громан, Базаров)' },
+      { from: 1938, to: 1987, type: 'suppression', label: 'Расстрел Кондратьева 17.09.1938; тема закрыта на полвека' },
+      { from: 1987, to: 2026, type: 'revival', label: 'Реабилитация; неокондратьевская школа развивается прежде всего на Западе (Шумпетер вводит термин «волны Кондратьева» в 1939; Фримен, Перес)' },
+    ],
+    authors: [
+      { name: 'Кондратьев Н. Д.', from: 1920, to: 1938, born: 1892, key: true, deathEvent: { year: 1938, label: 'Расстрелян 17.09.1938' }, label: 'Конъюнктурный институт; длинные волны. Единственный отечественный экономист межвоенного времени, вошедший в мировой канон — но через западных продолжателей' },
+      { name: 'Громан В. Г.', from: 1918, to: 1932, key: true, label: 'ЦСУ и Госплан; идея плана как регистрирующего баланса народного хозяйства' },
+      { name: 'Базаров В. А. (Руднев)', from: 1921, to: 1930, born: 1874, secondary: true, label: 'Госплан: работа над использованием свободной рабочей силы в тезисах первой пятилетки; одновременно — тектология (см. раздел «Основы»)' },
+      { name: 'Милютин В. П. (телеолог)', from: 1917, to: 1937, born: 1884, deathEvent: { year: 1937, label: 'Расстрелян 30.10.1937' }, label: 'Оппонент генетиков вместе с Кржижановским и Струмилиным. Нарком земледелия 1917–18, зам. предс. ВСНХ 1918–21, управляющий ЦСУ с 1928 и зам. предс. Госплана до 1934 — статистика и план в одних руках в момент слияния ЦСУ с Госпланом (1930). Реабилитирован 1956' },
+    ],
+  },
+  {
+    section: 'economics-1920s',
+    name: 'Двухконтурные деньги и банки долгосрочных вложений',
+    kontur: 'eco',
+    meta: 'Гринько → Зверев: изоляция наличного и безналичного контуров; банк развития с правом инспекции стройки и контрольных обмеров',
+    periods: [
+      { from: 1929, to: 1932, type: 'bloom', label: '16.04.1929 конференция Госплана по деньгам и финансам: единый финансовый план, «сближение бюджета и кредита». Кредитная реформа: 01.02.1930, 14.01.1931, 04.05.1932 — Промбанк, Сельхозбанк, Всекобанк (Торгбанк), Цекомбанк' },
+      { from: 1932, to: 1937, type: 'bloom', label: 'Гринько — министр финансов 1930–1937; безналичный контур финансирует капвложения, не разгоняя розничные цены; банки отвечают за снижение сметной стоимости строек' },
+      { from: 1937, to: 1938, type: 'suppression', label: 'Расстрел Гринько 15.03.1938' },
+      { from: 1938, to: 1960, type: 'bloom', label: 'Зверев — министр финансов 1938–1960: фонд директора (1936, восстановлен Пост. от 05.12.1946), снижение розничных цен 1947–1954 в 2,3 раза' },
+      { from: 1960, to: 1991, type: 'suppression', label: 'Размывание границы контуров; переводный рубль СЭВ (1964) остаётся последней надстройкой модели' },
+    ],
+    authors: [
+      { name: 'Гринько Г. Ф.', from: 1926, to: 1938, born: 1890, key: true, deathEvent: { year: 1938, label: 'Расстрелян 15.03.1938' }, label: 'Зам. предс. Госплана 1926–1929 и зам. предс. Комиссии по первой пятилетке; министр финансов 1930–1937 — руководитель кредитной реформы и автор двухконтурной модели' },
+      { name: 'Зверев А. Г.', from: 1938, to: 1969, born: 1900, key: true, label: 'Министр финансов 1938–1960; «Записки министра»: фонд директора как «качественно иной подход к оценке экономических возможностей»' },
+    ],
+  },
+
+  // ============== ПОСЛЕВОЕННЫЕ ==============
+  {
+    section: 'post-war',
+    name: 'Кибернетика и АСУ (полная хронология ОГАС 1948-1991)',
+    kontur: 'eco',
+    meta: 'Запрет → Берг 1955 → Китов 1959 → Глушков-ОГАС 1962 → Кобринский Н.-ГСВЦ 1963 → провал Политбюро 1970 → ВНИИПОУ-Жимерин 1971-1980 → выхолощенный эскиз 1980',
+    periods: [
+      { from: 1948, to: 1955, type: 'suppression', label: 'Идеологический запрет: «буржуазная лженаука»' },
+      { from: 1948, to: 1955, type: 'bloom', label: 'ИТМВТ АН СССР: Н. Кобринский и.о. зам. директора (1948); Лебедев С. А. → МЭСМ 1951 Киев' },
+      { from: 1955, to: 1955, type: 'revival', label: 'Реабилитация: Соболев+Ляпунов+Китов «Основные черты кибернетики» (Вопросы философии №4)' },
+      { from: 1959, to: 1959, type: 'bloom', label: 'Совет по кибернетике АН СССР (Берг); Китов — «Красная книга» письмо Хрущёву → отказ' },
+      { from: 1962, to: 1962, type: 'bloom', label: 'Глушков представляет ОГАС в АН УССР (Институт кибернетики)' },
+      { from: 1963, to: 1963, type: 'bloom', label: '🔥 Н. Кобринский (зам. нач. ВЦ Госплана) — проект ГСВЦ → институциональный предшественник ОГАС' },
+      { from: 1965, to: 1980, type: 'bloom', label: 'Кириллин — Председатель ГКНТ (15 лет); 1968 — комиссия Косыгина по ОГАС' },
+      { from: 1967, to: 1967, type: 'bloom', label: 'Кобринские Н. + соавторы — «Кибернетика в управлении производством» (тираж 49 000) [НЕ Арон Е., как ошибочно ранее]' },
+      { from: 1970, to: 1970, type: 'suppression', label: '🔥 01.10.1970 — отказ Политбюро ОГАС: Брежнев+Косыгин НЕ явились; Суслов председ.; Гарбузов «куриные фермы»; Старовский ЦСУ; финансирование отклонено' },
+      { from: 1971, to: 1983, type: 'bloom', label: '🔥 10.09.1971 — ВНИИПОУ создан для ОГАС; Жимерин директор; институциональное прикрытие' },
+      { from: 1972, to: 1972, type: 'bloom', label: '25-27.01.1972 — Первое Всесоюзное совещание ВТ и АСУ (Кириллин+Жимерин+Глушков+Анохин+Байбаков); программный сборник ГКНТ' },
+      { from: 1973, to: 1973, type: 'bloom', label: 'ТЭО ГСВЦ (Жимерин+Глушков+Максименко) — последний документ совместной подписи' },
+      { from: 1975, to: 1975, type: 'bloom', label: 'Жимерин+Мясников «АСУ» 680 с. (Энергия); Глушков-Шкурба «АСУ дискретного производства»' },
+      { from: 1980, to: 1980, type: 'suppression', label: '🔥 Кириллин снят с ГКНТ; «выхолощенный эскиз» ОГАС подписан Жимериным БЕЗ Глушкова — точка институционального разлома' },
+      { from: 1982, to: 1982, type: 'suppression', label: '25.01.1982 смерть Суслова; 30.01.1982 смерть Глушкова (опухоль продолговатого мозга)' },
+      { from: 1982, to: 1982, type: 'bloom', label: 'Кобринский Н.+Майминас+Смирнов — учебник «Экономическая кибернетика» (МЭСИ)' },
+      { from: 1983, to: 1983, type: 'suppression', label: '🔥 Разгром ЦЭМИ при Черненко; спасение Щедровицкого Никаноровым в ЦНИИпроект; внезапная смерть Карцева (НИИВК)' },
+      { from: 1989, to: 1989, type: 'suppression', label: 'Эмиграция А. Кобринского в США (НЕ Израиль)' },
+      { from: 1991, to: 2026, type: 'bloom', label: 'Продолжение через АСУ, цифровизацию' },
+    ],
+    authors: [
+      { name: 'Берг А. И.', from: 1914, to: 1979, born: 1893, key: true },
+      { name: 'Соболев С. Л.', from: 1948, to: 1989, born: 1908, label: 'Декан мехмата МГУ; статья 1955; научрук Брусенцова' },
+      { name: 'Ляпунов А. А.', from: 1945, to: 1973, born: 1911, label: 'Соавтор статьи 1955 «Основные черты кибернетики»' },
+      { name: 'Китов А. И.', from: 1952, to: 2005, born: 1920, key: true, label: 'Статья 1955; «Красная книга» 1959 — первая попытка ОГАС' },
+      { name: 'Лебедев С. А.', from: 1928, to: 1974, born: 1902, key: true, label: 'МЭСМ 1951 Киев → ИТМиВТ Москва 1953-1973; БЭСМ-6, военные ЭВМ ПРО «А»' },
+      { name: 'Глушков В. М.', from: 1948, to: 1982, born: 1923, key: true, label: 'Директор ИК АН УССР; ОГАС 1962-1982; пророчество «во 2-й пол. 70-х придётся вернуться»' },
+      { name: 'Кобринский Н. Е.', from: 1948, to: 1985, born: 1910, key: true, label: 'Зам. нач. ВЦ Госплана 1959; ГСВЦ 1963; МЭСИ; учебник 1982' },
+      { name: 'Жимерин Д. Г.', from: 1942, to: 1985, born: 1906, key: true, label: '🔥 Министр электростанций 1942-53 → пред. зам. ГКНТ 1971-83 + директор ВНИИПОУ 1971-83; разлом 1980' },
+      { name: 'Кириллин В. А.', from: 1936, to: 1980, born: 1913, key: true, label: 'Председатель ГКНТ 1965-1980 (15 лет); зам. предсовмина; снят 1980' },
+      { name: 'Гвишиани Д. М.', from: 1965, to: 2003, born: 1928, label: 'Зам. предс. ГКНТ; директор ВНИИСИ 1976; зять Косыгина; IIASA 1972-87' },
+      { name: 'Брусенцов Н. П.', from: 1953, to: 2014, born: 1925, label: '«Сетунь» — троичная ЭВМ 1958, серия 1962-65' },
+      { name: 'Карцев М. А.', from: 1950, to: 1983, born: 1923, label: 'НИИВК 1967-83; М-серия для СПРН/СККП; внезапная смерть 1983' },
+      { name: 'Кобринский А. Е.', from: 1940, to: 1992, born: 1915, label: 'Тех. кибернетика; ЧПУ; ГосПремия 1967 за шаговые двигатели; эмиграция США 1989' },
+      { name: 'Винер Н. (США)', from: 1948, to: 1964, born: 1894, west: true, label: 'Источник реабилитации' },
+      { name: 'Форрестер Дж. (США)', from: 1961, to: 1971, born: 1918, west: true, label: 'Индустриальная динамика (MIT 1961); рус. изд. 1971 под ред. Гвишиани — предприятие как система обратных связей' },
+      { name: 'Gerovitch S. (MIT)', from: 1999, to: 2026, born: 1963, west: true, label: 'Главная западная историография: «From Newspeak to Cyberspeak» 2002, «InterNyet» 2008' },
+      { name: 'Peters B. (Tulsa)', from: 2010, to: 2026, west: true, label: '«How Not to Network a Nation» 2016 — провал ОГАС через ведомственную свару' },
+    ],
+    tall: true,
+  },
+  {
+    section: 'post-war',
+    name: '🔥 Антагонисты ОГАС (1965-1985)',
+    kontur: 'eco',
+    meta: 'Треугольник: ЦСУ (Старовский) + Минфин (Гарбузов) + Госплан (Байбаков); идеологический финал — Суслов 1970',
+    periods: [
+      { from: 1940, to: 1975, type: 'suppression', label: 'Старовский — ЦСУ 35 лет (1940-1975, рекорд); параллельная АСГС vs ОГАС' },
+      { from: 1960, to: 1985, type: 'suppression', label: 'Гарбузов — Минфин 25 лет (1960-1985, рекорд); «куриные фермы» 1970; уже потопил Косыгинскую реформу 1965' },
+      { from: 1947, to: 1982, type: 'suppression', label: 'Суслов — Секретарь ЦК 35 лет (1947-1982, рекорд); формула «не готовы» на Политбюро 01.10.1970' },
+      { from: 1955, to: 1985, type: 'suppression', label: 'Байбаков — Госплан 22 года (1955-57 + 1965-85); АСПР параллельная ОГАС' },
+    ],
+    authors: [
+      { name: 'Старовский В. Н.', from: 1940, to: 1975, born: 1905, key: true, label: 'Нач. ЦСУ 1940-75; чл-корр АН СССР 1958; Герой Соцтруда 1975 (в год ухода)' },
+      { name: 'Гарбузов В. Ф.', from: 1944, to: 1985, born: 1911, key: true, label: 'Мин. финансов 1960-85; «куриные фермы» на Политбюро 01.10.1970' },
+      { name: 'Суслов М. А.', from: 1947, to: 1982, born: 1902, key: true, label: 'Главный идеолог ЦК 1947-82; Второй секретарь с 1965; цитата «мы не готовы»' },
+      { name: 'Байбаков Н. К.', from: 1939, to: 1985, born: 1911, key: true, label: 'Председатель Госплана 1955-57+1965-85; дважды Герой Соцтруда' },
+    ],
+    tall: true,
+  },
+  {
+    section: 'post-war',
+    name: 'Горьковская школа АСУ (НИИ ПМК ГГУ)',
+    kontur: 'org',
+    meta: 'Португал → Первин → Семёнов → Марголин: теория расписаний АСУП мелкосерийного производства',
+    periods: [
+      { from: 1964, to: 1985, type: 'bloom', label: 'НИИ ПМК ГГУ им. Лобачевского (созд. 1964); внедрение АСУ на «Красном пролетарии» 1972; бронза ВДНХ 1974' },
+      { from: 1985, to: 1997, type: 'bloom', label: 'Эпоха в Одесском политехническом институте (Португал, 1977→1997)' },
+      { from: 1980, to: 2026, type: 'revival', label: 'Через Первина → советская школьная информатика' },
+      { from: 1997, to: 1997, type: 'suppression', label: 'Эмиграция Португала из России в Окленд (Новая Зеландия) → Австралия' },
+    ],
+    authors: [
+      { name: 'Португал В. М.', from: 1965, to: 2006, born: 1941, key: true, label: 'Виктор Михайлович (НЕ Владимир); Одесса→Горький→Окленд→Австралия' },
+      { name: 'Первин Ю. А.', from: 1968, to: 2010, key: true, label: 'Зав. лаб. НИИ ПМК 1968-73 → школьная информатика; соавтор А. П. Ершова' },
+      { name: 'Семёнов А. И.', from: 1968, to: 1985, label: 'Соавтор Португала по теории расписаний' },
+      { name: 'Марголин А. И.', from: 1975, to: 1985, label: 'Соавтор Португала «Внедрение типовой системы управления» 1981' },
+    ],
+  },
+  {
+    section: 'post-war',
+    name: 'Краснодарская школа АСУ-СПУ (КрПИ)',
+    kontur: 'org',
+    meta: 'Кольцов — учебники СПУ для машиностроения мелкосерийного и индивидуального типа',
+    periods: [
+      { from: 1965, to: 1985, type: 'bloom', label: 'Кафедра управления и организации производства Краснодарского политехнического института' },
+      { from: 1975, to: 1975, type: 'bloom', label: 'Кольцов «Сетевое планирование и управление на заводе» — учебное пособие КрПИ' },
+    ],
+    authors: [
+      { name: 'Кольцов В. И.', from: 1960, to: 1990, key: true, label: 'Д.э.н., проф., зав. каф. управления КрПИ' },
+    ],
+  },
+  {
+    section: 'post-war',
+    name: 'Ленинградская матэк школа',
+    kontur: 'eco',
+    meta: 'Канторович — Новожилов (ЛФЭИ, ЛГУ)',
+    periods: [
+      { from: 1939, to: 1965, type: 'bloom', label: 'Линейное программирование (1939), теория эффективности' },
+      { from: 1949, to: 1955, type: 'suppression', label: 'Идеологическая критика «маржиналистских» оценок' },
+      { from: 1965, to: 1986, type: 'bloom', label: 'Ленинская премия 1965, Нобель Канторовича 1975' },
+    ],
+    authors: [
+      { name: 'Канторович Л. В.', from: 1932, to: 1986, born: 1912, key: true },
+      { name: 'Новожилов В. В.', from: 1922, to: 1970, born: 1892, key: true },
+    ],
+  },
+  {
+    section: 'post-war',
+    name: 'Московская матэк школа (ЦЭМИ)',
+    kontur: 'eco',
+    meta: 'Немчинов → Федоренко → Макаров',
+    periods: [
+      { from: 1958, to: 1963, type: 'bloom', label: 'Создание ЛЭММ Немчиновым' },
+      { from: 1963, to: 1985, type: 'bloom', label: 'ЦЭМИ, СОФЭ, эпоха Федоренко' },
+      { from: 1985, to: 2026, type: 'bloom', label: 'Эпоха Макарова, агент-моделирование' },
+    ],
+    authors: [
+      { name: 'Немчинов В. С.', from: 1928, to: 1964, born: 1894, key: true },
+      { name: 'Федоренко Н. П.', from: 1945, to: 2006, born: 1917, key: true },
+      { name: 'Макаров В. Л.', from: 1960, to: 2026, born: 1937, key: true },
+      { name: 'Шаталин С. С.', from: 1958, to: 1997, born: 1934 },
+      { name: 'Анчишкин А. И.', from: 1960, to: 1987, born: 1933 },
+      { name: 'Львов Д. С.', from: 1958, to: 2007, born: 1930 },
+      { name: 'Петраков Н. Я.', from: 1962, to: 2014, born: 1937 },
+      { name: 'Майминас Е. З.', from: 1965, to: 2000, born: 1932, label: 'Лаб. систем принятия решений ЦЭМИ 1970-1985; семинар МГУ 1968-1988' },
+      { name: 'Леонтьев В. В. (США)', from: 1925, to: 1985, born: 1905, west: true, label: 'Метод «затраты-выпуск»' },
+    ],
+    tall: true,
+  },
+  {
+    section: 'post-war',
+    name: 'Новосибирская школа (ИЭОПП)',
+    kontur: 'eco',
+    meta: 'Аганбегян → Заславская → Гранберг',
+    periods: [
+      { from: 1958, to: 1985, type: 'bloom', label: 'Расцвет: ИЭОПП, журнал «ЭКО»' },
+      { from: 1983, to: 1985, type: 'bloom', label: '«Новосибирский манифест» Заславской 1983' },
+      { from: 1985, to: 2026, type: 'bloom', label: 'Гранберг → СОПС; пространственное моделирование' },
+    ],
+    authors: [
+      { name: 'Аганбегян А. Г.', from: 1955, to: 2026, born: 1932, key: true },
+      { name: 'Заславская Т. И.', from: 1953, to: 2013, born: 1927, key: true },
+      { name: 'Гранберг А. Г.', from: 1960, to: 2010, born: 1936, key: true },
+    ],
+  },
+  {
+    section: 'post-war',
+    name: 'Школа советского управленческого учёта 1934-2026',
+    kontur: 'org',
+    meta: 'Жебрак → Маргулис → Бунимович → Безруких/Палий → Стуков/Ивашкевич — мостик от НЭП-балансоведения до постсоветского МСФО',
+    periods: [
+      { from: 1929, to: 1929, type: 'bloom', label: 'Жебрак: командировка в США (GE, Ford, GM, AEG) — изучает стандарт-кост Гаррисона 1918' },
+      { from: 1934, to: 1935, type: 'bloom', label: 'Жебрак + Крюков «Нормативный учёт производства» (1934, ЦУНХУ Госплана); Жебрак «Сущность стандарт-коста» (1935, ОНТИ)' },
+      { from: 1939, to: 1939, type: 'bloom', label: '🔗 Маргулис — редактор галагановских «Основ бухгалтерии» (Госпланиздат) — прямой мост от НЭП-балансоведения' },
+      { from: 1948, to: 1948, type: 'bloom', label: 'Жебрак «Основы нормативного метода калькуляции» (Машгиз) — главная зрелая работа' },
+      { from: 1951, to: 1986, type: 'bloom', label: 'Безруких — Управление методологии бухучёта Минфина СССР 30 лет («главный бухгалтер СССР»)' },
+      { from: 1951, to: 1979, type: 'bloom', label: 'Маргулис учебник «Бухучёт в отраслях народного хозяйства» — 6 изданий, отраслевой канон СССР' },
+      { from: 1957, to: 1957, type: 'bloom', label: 'Маргулис: первый вопрос о калькулировании себестоимости в колхозах' },
+      { from: 1962, to: 1967, type: 'bloom', label: 'Бунимович: «Себестоимость промышленной продукции и технический прогресс» (Госполитиздат 1962) + «Калькулирование себестоимости» (Финансы 1967) — управленческий учёт в советской форме' },
+      { from: 1964, to: 2015, type: 'bloom', label: 'Ивашкевич — зав. кафедрой бухучёта КФЭИ→КФУ 51 год (рекорд); казанская школа управленческого учёта + контроллинг по немецкой модели' },
+      { from: 1975, to: 1998, type: 'bloom', label: 'Стуков (Калинин/Тверь): школа «производственного учёта» против импорта термина «управленческий учёт»; 1997-1998 — программные статьи в дискуссии' },
+      { from: 1979, to: 1982, type: 'bloom', label: 'Палий + Соколов «Введение в теорию бухучёта» (1979); Палий «Теория бухучёта» (1980/1982 — каноничный учебник)' },
+      { from: 1980, to: 1980, type: 'bloom', label: 'Маргулис «Калькулирование себестоимости продукции в промышленности» (Экономика) — главная теоретическая монография школы' },
+      { from: 1989, to: 1989, type: 'bloom', label: 'Безруких «Учёт затрат и калькулирование в промышленности» — магистральная монография' },
+      { from: 1991, to: 1991, type: 'bloom', label: 'План счетов СССР→РФ (Безруких + Бакаев + Палий + Шнейдман)' },
+      { from: 1998, to: 2004, type: 'bloom', label: 'Программа реформирования бухучёта на МСФО — Палий в Методологическом совете Минфина РФ' },
+      { from: 2003, to: 2026, type: 'bloom', label: 'Ивашкевич «Бухгалтерский управленческий учёт» (3 изд. 2003-2019); переводы Хорват/Дайле/Майер; казанская школа контроллинга' },
+    ],
+    authors: [
+      { name: 'Жебрак М. Х.', from: 1928, to: 1962, born: 1889, key: true, label: 'Моисей Харитонович. Пионер нормативного учёта СССР; адаптация стандарт-коста; не репрессирован' },
+      { name: 'Маргулис А. Ш.', from: 1939, to: 1980, key: true, label: 'Учебник 1951-1979 — канон. Редактор Галагана 1939. Полное имя и даты не установлены' },
+      { name: 'Бунимович В. А.', from: 1962, to: 1973, born: 1907, key: true, label: 'Связь калькуляции с НТП; предтеча managerial accounting в СССР' },
+      { name: 'Безруких П. С.', from: 1951, to: 2022, born: 1926, key: true, label: '«Главный бухгалтер СССР» — Минфин 1951-1986. Ветеран ВОВ' },
+      { name: 'Палий В. Ф.', from: 1947, to: 2013, born: 1926, key: true, label: 'Теория бухучёта 1980/82 — канон. Мост на МСФО 1998-2004' },
+      { name: 'Стуков С. А.', from: 1975, to: 1998, label: 'Калинин/Тверь. «Производственный учёт» против импорта «управленческого». Даты не уст.' },
+      { name: 'Ивашкевич В. Б.', from: 1964, to: 2026, born: 1937, key: true, label: 'Казанская школа 1964-2015. Контроллинг по немецкой модели. Жив' },
+      { name: 'Соколов Я. В.', from: 1965, to: 2010, born: 1938, label: 'СПбГУ — соавтор Палия (1979) и Стукова (1987). Теория учёта' },
+      { name: 'Бакаев А. С.', from: 1986, to: 2026, label: 'Преемник Безруких в Управлении методологии Минфина 1986+' },
+      { name: 'Шеремет А. Д.', from: 1965, to: 2026, label: 'МФИ. Параллельная триада «московско-казанской» школы' },
+      { name: 'Либерман Е. Г.', from: 1925, to: 1981, born: 1897, label: '🔗 ВУИТ Дунаевского (Харьков 1921-30) + соратник Жебрака 1932-33 + автор Косыгинской реформы 1965 — двойной мост' },
+    ],
+    tall: true,
+  },
+  {
+    section: 'post-war',
+    name: 'ВНИИСИ (системные исследования)',
+    kontur: 'uni',
+    meta: 'Гвишиани — советская линия IIASA',
+    periods: [
+      { from: 1972, to: 2003, type: 'bloom', label: 'ВНИИСИ (1976), советский член IIASA с 1972' },
+    ],
+    authors: [
+      { name: 'Гвишиани Д. М.', from: 1955, to: 2003, born: 1928, key: true },
+    ],
+  },
+  {
+    section: 'post-war',
+    name: 'Ленинградская школа групповой технологии (Митрофанов С. П.)',
+    kontur: 'org',
+    meta: 'Метод групповой обработки деталей — Ленинская премия 1959; прямой предшественник Group Technology и Cellular Manufacturing на Западе',
+    periods: [
+      { from: 1950, to: 1958, type: 'bloom', label: 'Разработка метода группового производства на ленинградских машиностроительных заводах (ЛМЗ, з-д им. Ильича); кафедра технологии машиностроения ЛПИ им. М. И. Калинина' },
+      { from: 1959, to: 1959, type: 'bloom', label: '🏆 Ленинская премия 1959 «за создание группового метода обработки деталей» — высшая научная награда СССР; единственная в области технологии машиностроения за этот период' },
+      { from: 1965, to: 1965, type: 'bloom', label: 'Митрофанов: «Научные основы технологической подготовки группового производства» (Машгиз) — фундаментальный труд школы' },
+      { from: 1967, to: 1967, type: 'bloom', label: '«Рациональное использование металлорежущих станков» (Машиностроение)' },
+      { from: 1974, to: 1974, type: 'bloom', label: '«Автоматизация технологической подготовки серийного производства» — мост от групповой технологии к АСУ ТП и САПР' },
+      { from: 1983, to: 1983, type: 'bloom', label: 'Двухтомник «Групповая технология машиностроительного производства» (Машиностроение, Лен. отд.) — итоговая монография школы' },
+      { from: 1970, to: 1990, type: 'bloom', label: '🔗 Метод проникает на Запад: Group Technology (J. L. Burbidge, UK, 1970-е) и Cellular Manufacturing (США, 1980-е) — прямые наследники Митрофанова, легли в основу элементов TPS (ячеистые компоновки)' },
+      { from: 1995, to: 2026, type: 'bloom', label: '🔗 «Растворение в инструменте»: групповые ТП — штатная функция российских САПР ТП (ВЕРТИКАЛЬ, ТехноПро, СПРУТ-ТП); на Западе — классификация деталей в PLM (Siemens Teamcenter) и lean-ячейки. Метод жив, школа как субъект — нет (кафедра ЛИТМО растворена реорганизацией 2018)' },
+    ],
+    authors: [
+      { name: 'Митрофанов С. П.', from: 1950, to: 2003, born: 1915, key: true, label: 'Сергей Петрович (1915–2003). ЛИТМО: ректор 1961–1974, зав. каф. технологии приборостроения 1961–1989, профессор до 2003; ранее заводская линия ГОМЗ/ЛОМО (техбюро → главный технолог). Ленинская премия 1959 за метод групповой технологии. 42 кандидата, 4 доктора, 20+ монографий. Метод повлиял на западный Group Technology и Cellular Manufacturing — прямой предшественник элементов TPS. ⚠️ В. В. Митрофанов (ТРИЗ) — однофамилец, НЕ преемник (правка 03.09.2026, музей ИТМО)' },
+    ],
+  },
+
+  {
+    section: 'post-war',
+    name: '🔥 Ликвидация модели опережающего развития (1953–1965)',
+    kontur: 'eco',
+    meta: 'Не школа, а антишкола: реестр решений, которыми разобрана связка Госплан–Госснаб–нормы–фонд директора–артели. Реквизиты — по Галушке и др. «Кристалл роста» (2021)',
+    periods: [
+      { from: 1953, to: 1954, type: 'suppression', label: '15.03.1953 Закон о преобразовании министерств — ликвидирован Госснаб (снабжал 30 000 позиций номенклатуры); 25.03.1953 Пост. №385 — прекращены 20 крупнейших строек, 75 % из них уже в работе (Трансполярная магистраль — 51,7 % готовности, ~700 км в рабочем состоянии)' },
+      { from: 1954, to: 1956, type: 'suppression', label: '14.10.1954 сокращение аппарата на 450 тыс. чел. (200 главков, 147 трестов, 898 снабженческих организаций); число плановых показателей 9940 → 6308 (1954) → 3081 (1955); 05.08.1955 переход к сбору плана «снизу»' },
+      { from: 1956, to: 1957, type: 'suppression', label: '🔥 18.05.1956 Пост. №660 (п. 126 списка из 230 отмен) — ликвидирован фонд директора; 15.08.1956 Пост. №1124 — отменён ежегодный фронтальный пересмотр норм выработки. Явлинский: «начало конца, смертный приговор системе»' },
+      { from: 1956, to: 1962, type: 'suppression', label: '14.04.1956 реорганизация промкооперации → 24.09.1960 упразднение артелей; 27.08.1956 налог на скот у горожан, 20.08.1958 запрет содержания скота (12 млн семей); 06.04.1962 доклад Н. Я. Ицкова о преждевременности ликвидации ЛПХ остаётся без ответа' },
+      { from: 1957, to: 1965, type: 'suppression', label: '10.05.1957 Закон об управлении промышленностью — переход к 105 совнархозам; 04.05.1958 «в основе всей системы планирования должны быть планы, составленные самими предприятиями» — Госплан-стратег становится Госпланом-бухгалтером; за 1953–1962 Госплан меняет 8 руководителей и переживает 4 реорганизации' },
+      { from: 1965, to: 1965, type: 'revival', label: 'Госснаб воссоздан «в силу управленческой необходимости» — признание ошибки постфактум, через 12 лет' },
+    ],
+    authors: [
+      { name: 'Новиков В. Н.', from: 1960, to: 1980, key: true, label: 'Предс. Госплана 1960–1962, зам. предс. Правительства: «сбить наше государство в целом на худший ритм работы можно было только искусственными или нарочито глупыми мерами»' },
+      { name: 'Ицков Н. Я.', from: 1962, to: 1962, label: 'Учёный-аграрник: доклад Главе государства 06.04.1962 с расчётом, что вытеснение ЛПХ по яйцу и картофелю потребует десятилетий. Ответа не последовало' },
+      { name: 'Явлинский Г. А.', from: 1985, to: 2026, born: 1952, secondary: true, label: 'Диагноз отмены единовременного пересмотра норм выработки 1956 года как точки, с которой распад растянулся на 35 лет' },
+      { name: 'Ханин Г. И.', from: 1980, to: 2026, secondary: true, label: 'Альтернативные оценки динамики; расчёт производительности труда в военной промышленности 1943 (СССР 4,82 против США 5,36, Британии 2,35, Германии 1,68 тыс. $ на занятого)' },
+    ],
+    tall: true,
+  },
+
+  // ============== ПОЗДНЕСОВЕТСКИЕ ==============
+  {
+    section: 'post-war',
+    name: 'ТРИЗ — теория решения изобретательских задач',
+    kontur: 'uni',
+    meta: 'Альтшуллер: АРИЗ → ТРИЗ → ТРТЛ; Баку → всесоюзное движение → мировой экспорт',
+    periods: [
+      { from: 1946, to: 1950, type: 'bloom', label: 'Альтшуллер и Шапиро начинают работу над методикой изобретательства' },
+      { from: 1950, to: 1954, type: 'suppression', label: 'Арест Альтшуллера и Шапиро (28.07.1950, после письма Сталину о положении в изобретательстве): 25 лет от ОСО, Воркута; реабилитация 22.10.1954' },
+      { from: 1956, to: 1998, type: 'bloom', label: 'Статья «О психологии изобретательского творчества» (1956) → «Алгоритм изобретения» (1969) → АзОИИТ, Баку (1971) — первое в мире учебное заведение ТРИЗ; «Творчество как точная наука» (1979); Ассоциация ТРИЗ (1989) → МАТРИЗ (1997)' },
+      { from: 1992, to: 2026, type: 'bloom', label: '⚑ Мировой экспорт под СВОИМ именем: Invention Machine (Цуриков, Бостон 1992 — Boeing, NASA); Samsung системно с 1999 (SAIT) — редкий случай прямого признания русской методики' },
+    ],
+    authors: [
+      { name: 'Альтшуллер Г. С.', from: 1946, to: 1998, born: 1926, key: true, label: 'Создатель АРИЗ/ТРИЗ/ТРТЛ; арест 1950–54 (Воркута); АзОИИТ (1971); «Творчество как точная наука» (1979); президент Ассоциации ТРИЗ/МАТРИЗ (1989–98); как фантаст — Г. Альтов' },
+      { name: 'Шапиро Р. Б.', from: 1946, to: 1956, born: 1926, secondary: true, label: 'Соавтор первой статьи (1956); арестован вместе с Альтшуллером (1950); ум. 1993, Иерусалим' },
+      { name: 'Верткин И. М.', from: 1980, to: 1994, secondary: true, label: 'Соавтор ТРТЛ; «Как стать гением» (1994). Годы жизни в открытых источниках не подтверждены' },
+      { name: 'Митрофанов В. В. (ТРИЗ, Ленинград)', from: 1970, to: 2014, secondary: true, label: 'Волюслав Владимирович (1928–2014). Основатель ленинградской школы ТРИЗ («Светлана», народный университет НТТ); экс-президент МАТРИЗ. Однофамилец С. П. Митрофанова (групповая технология) — НЕ родственник и не преемник' },
+    ],
+  },
+  {
+    section: 'late-soviet',
+    name: 'МГУ-школа управления',
+    kontur: 'org',
+    meta: 'Попов — кафедра управления экономфака с 1972',
+    periods: [
+      { from: 1972, to: 1991, type: 'bloom', label: 'Кафедра управления экономфака МГУ' },
+      { from: 1991, to: 2026, type: 'bloom', label: 'Постсоветский период (Попов — мэр Москвы 1991-1992)' },
+    ],
+    authors: [
+      { name: 'Попов Г. Х.', from: 1960, to: 2026, born: 1936, key: true },
+    ],
+  },
+  {
+    section: 'late-soviet',
+    name: 'МИУ / ГУУ',
+    kontur: 'org',
+    meta: 'Козлова, Каменицер (МИУ), Дейнеко',
+    periods: [
+      { from: 1955, to: 1991, type: 'bloom', label: 'Расцвет Московского инженерно-экономического института' },
+      { from: 1991, to: 2026, type: 'bloom', label: 'ГУУ (Государственный университет управления)' },
+    ],
+    authors: [
+      { name: 'Каменицер С. Е.', from: 1935, to: 1979, born: 1907 },
+      { name: 'Козлова О. В.', from: 1945, to: 1985 },
+      { name: 'Дейнеко О. А.', from: 1955, to: 1990 },
+    ],
+  },
+  {
+    section: 'late-soviet',
+    name: 'Плехановская школа Каменицера (МИНХ им. Г. В. Плеханова)',
+    kontur: 'org',
+    meta: 'Каменицер (зав. каф. с 1947, д.э.н. 1959) → Конторович → Биншток → Мельник → Васильева, Компанцев, Толстых',
+    periods: [
+      { from: 1947, to: 1988, type: 'bloom', label: 'Соломон Ефремович Каменицер — зав. кафедрой организации, планирования и управления промпроизводством МИНХ 41 год' },
+      { from: 1958, to: 1976, type: 'bloom', label: 'Учебники с Конторовичем и Пищулиным 1958, 1961, 1963 в Госполитиздате' },
+      { from: 1976, to: 1976, type: 'bloom', label: 'Главный учебник «Организация, планирование и управление...» (Высшая школа) — коллектив 7 авторов' },
+      { from: 1988, to: 2017, type: 'bloom', label: 'Биншток → МИСиС-Москвин: переход с микро-уровня предприятия на макро (госрегулирование)' },
+    ],
+    authors: [
+      { name: 'Каменицер С. Е.', from: 1935, to: 1988, born: 1909, key: true, label: 'Соломон Ефремович (1909-1988); заслуж. деятель науки РСФСР' },
+      { name: 'Конторович В. Г.', from: 1955, to: 1985, key: true, label: 'Вениамин Гамшеевич (отчество от евр. «Гамшей»)' },
+      { name: 'Биншток Ф. И.', from: 1970, to: 2017, key: true, label: 'Феликс Ильич; МИНХ → МИСиС; «Гос. рег. предпр. деят.» 2003/2017' },
+      { name: 'Мельник М. В.', from: 1965, to: 2026, born: 1941, label: 'Маргарита Викторовна, д.э.н. 1987' },
+      { name: 'Москвин Д. Д.', from: 1985, to: 2010, label: 'МИСиС, политэкономия — связующий с поздним Биншток' },
+    ],
+    tall: true,
+  },
+  {
+    section: 'late-soviet',
+    name: 'ВНИИТЭ / эргономика',
+    kontur: 'org',
+    meta: 'Мунипов — Минервин — Зинченко',
+    periods: [
+      { from: 1962, to: 1991, type: 'bloom', label: 'Расцвет ВНИИТЭ, журнал «Техническая эстетика»' },
+      { from: 1983, to: 1985, type: 'bloom', label: 'Хрестоматия Зинченко-Мунипова-Носковой 1983' },
+      { from: 1991, to: 2010, type: 'suppression', label: 'Сворачивание ВНИИТЭ' },
+    ],
+    authors: [
+      { name: 'Мунипов В. М.', from: 1960, to: 2012, born: 1931, key: true },
+      { name: 'Минервин Г. Б.', from: 1955, to: 2008, born: 1925 },
+      { name: 'Зинченко В. П.', from: 1960, to: 2014 },
+    ],
+  },
+  {
+    section: 'late-soviet',
+    name: 'Эстонская управленческая школа',
+    kontur: 'org',
+    meta: 'Юксвяров — Беркли + MIT 1963-64; 1988 — «Управленческое консультирование: теория и практика» (М.: Экономика), первая отечественная книга о профессии консультанта',
+    periods: [
+      { from: 1963, to: 1991, type: 'bloom', label: 'Эстонская управленческая школа в составе СССР; 1988 — «Управленческое консультирование: теория и практика» (М.: Экономика)' },
+      { from: 1991, to: 2016, type: 'bloom', label: 'Постсоветский период (Эстония)' },
+    ],
+    authors: [
+      { name: 'Юксвяров Р. К.', from: 1955, to: 2016, born: 1928, key: true },
+      { name: 'Вооглайд Ю.', from: 1965, to: 1989, born: 1935, label: 'Лаборатория социологии Тартуского университета (1967–1975) → Центр НОТиУ Минлегпрома ЭССР (1975–1977) → Институт повышения квалификации руководящих работников (1977–1986) → Пиргу (1986–1989); первое программное обучение руководителей в республике' },
+      { name: 'Хабакук М. Я.', from: 1975, to: 1988, born: 1938, key: true, label: 'Эстонский институт руководящих кадров (ЭМИ), затем основатель и ректор Estonian Business School (1988)' },
+      { name: 'Лейманн Я. А.', from: 1972, to: 2008, born: 1942, key: true, label: 'ТПИ 1972–1979 → ПКБ «Майнор» 1979–1987 → ЭМИ 1987–1990 → министр экономики 1990–1992 и 1996–1999 → профессор ТТУ 1998–2008' },
+    ],
+  },
+  {
+    section: 'late-soviet',
+    name: 'Таллиннская школа менеджеров (Тарасов)',
+    kontur: 'org',
+    meta: 'Первая школа бизнеса в СССР: 15.01.1984 — первый бизнес-курс и игра с валютой «вийтна»; 12.04.1985 — официальная регистрация; 1986 — первый управленческий поединок; 1989 — бизнес-лагерь в Бердянске (50 дней, около 500 человек)',
+    periods: [
+      { from: 1982, to: 1984, type: 'bloom', label: 'Разработка «Бизнес-лагеря» (1982); предыдущий этап — СААРС (метод, 1973) и проектирование систем управления' },
+      { from: 1984, to: 1991, type: 'bloom', label: 'Работа школы в СССР: конкурсы по отбору руководителей (1985–1988), тринадцать отделений (1987–1989), опала 1986 и работа на Сахалине, Бердянск-1989' },
+      { from: 1991, to: 2013, type: 'bloom', label: 'Менеджмент-колледж и гимназия при школе (1993–1999); книги «Технология жизни» (1992) и «Искусство управленческой борьбы» (1998); Федерация управленческой борьбы (2001)' },
+      { from: 2014, to: 2026, type: 'bloom', label: 'Онлайн-школа и крауд-тренинг (2014–2021), E-MBA (2021); с 2024 — Academy of Management Art; 2025 — новые деловые игры в Стамбуле' },
+    ],
+    authors: [
+      { name: 'Тарасов В. К.', from: 1967, to: 2026, born: 1942, key: true, label: 'Социальный технолог: приёмы уговаривания (1967), СААРС (1973, книга 1982), Таллиннская школа менеджеров (с 1984), десятки деловых игр и тренингов. Жив.' },
+    ],
+  },
+  {
+    section: 'late-soviet',
+    name: 'ИЭП НТП — ИНП РАН (прогнозирование)',
+    kontur: 'eco',
+    meta: 'Анчишкин → Яременко → ИНП',
+    periods: [
+      { from: 1985, to: 1987, type: 'bloom', label: 'Основание ИЭП НТП Анчишкиным 1985' },
+      { from: 1987, to: 1996, type: 'bloom', label: 'Эпоха Яременко (преемник)' },
+      { from: 1997, to: 2026, type: 'bloom', label: 'ИНП РАН (с 1997)' },
+    ],
+    authors: [
+      { name: 'Анчишкин А. И.', from: 1960, to: 1987, born: 1933, key: true },
+    ],
+  },
+  {
+    section: 'late-soviet',
+    name: 'Оплата по конечному результату (бригадный подряд → ИМОТ)',
+    kontur: 'org',
+    meta: 'Коллективно-индивидуальная оплата труда: бригадный подряд Злобина → бестарифные системы → интегральный метод Степаняна; родной аналог западного gain-sharing (Scanlon, Improshare)',
+    periods: [
+      { from: 1970, to: 1985, type: 'bloom', label: 'Бригадный подряд (Н. А. Злобин, Зеленоград, 1970) — массовое движение 1970-х; коллективный ФОТ, КТУ' },
+      { from: 1981, to: 1986, type: 'bloom', label: '🔥 ИМОТ А. Г. Степаняна: разработка в МВТУ им. Баумана (1981) → внедрение на з-де «Динамо» (1984, +40%) → положительная оценка ЦЭМИ и НИИ труда (1984-86)' },
+      { from: 1991, to: 2004, type: 'suppression', label: 'Распад институций оплаты труда; метод выживает как частная практика (внедрение на ФГУП «Электроприбор», 2004: +88%/+112%)' },
+      { from: 2017, to: 2017, type: 'revival', label: '⚠️ Патент РФ №2628231 — метод сохранён как ЧАСТНАЯ интеллектуальная собственность одного человека, а не как канон (парадокс портативности «в реальном времени»)' },
+    ],
+    authors: [
+      { name: 'Злобин Н. А.', from: 1970, to: 1985, label: 'Бригадный подряд (Зеленоград, ДСК, 1970); Герой Соц. Труда — предшественник коллективной оплаты по результату' },
+      { name: 'Степанян А. Г.', from: 1981, to: 2017, key: true, label: 'Арутюн Геворкович. ИМОТ — интегральный метод оплаты по конечному результату; МВТУ им. Баумана → «Динамо» 1984 → патент РФ №2628231 (2017). Живое звено; см. master row #2066' },
+      { name: 'Волгин Н. А.', from: 1990, to: 2020, secondary: true, label: 'Академический контекст: бестарифные системы оплаты труда (master #59)' },
+      { name: 'Scanlon / Fein — gain-sharing (США)', from: 1938, to: 1974, west: true, label: 'Scanlon Plan (1938), Rucker Plan, Improshare (М. Фейн, 1974) — западный аналог «котла от результата»' },
+    ],
+    tall: true,
+  },
+  {
+    section: 'late-soviet',
+    name: 'Заводская социология и социальное планирование',
+    kontur: 'org',
+    meta: 'Вторая, человеческая половина второго пришествия НОТ: «Человек и его работа» (1967) → планы социального развития → штатные социологи заводов → управление персоналом и оргконсультирование',
+    periods: [
+      { from: 1960, to: 1966, type: 'bloom', label: 'Лаборатория социологических исследований при ЛГУ (1960), поле 1962; НИИКСИ ЛГУ (1965); первый план социального развития — объединение «Светлана» (А. С. Пашков, В. Р. Полозов, Н. Р. Лященко)' },
+      { from: 1967, to: 1985, type: 'bloom', label: 'Расцвет: «Человек и его работа» (1967) как образец, Подмарков «Введение в промышленную социологию» (1973); ПСР составляются в обязательном порядке; координация — НИИ труда Госкомтруда; в Ленинграде соцслужбы на 60–70 предприятиях (~150 чел.), в Днепропетровской обл. — на 100 крупных заводах' },
+      { from: 1986, to: 1988, type: 'bloom', label: '🔥 Пик и регламент: постановление Госкомтруда СССР, АН СССР и ВЦСПС «Об улучшении организации социологической работы… и утверждении Типового положения о службе социального развития предприятия, организации, министерства» (1986) закрепляет концепцию А. К. Зайцева. Сотни служб, до 8 тыс. социологов; в отрасли МПСС социологи в штате на 77 % предприятий. Обследование 139 служб (Грачев, Крылова, 1986): 26 % подчинены начальнику отдела НОТ, 25 % — замдиректора по кадрам; типичная служба 1–5 человек' },
+      { from: 1989, to: 1998, type: 'suppression', label: '🔥 Имя получено на излёте (первые факультеты социологии — 1989) — и сразу разгон: службы ликвидированы «по соображениям экономии», сектора отраслевых НИИ закрыты. Смерть не от погрома, а от исчезновения плательщика' },
+      { from: 1999, to: 2017, type: 'revival', label: '⚠️ Не возрождение, а уцелевшие островки: соцслужба КАМАЗа (А. А. Евсеев) работала непрерывно с 1974 — ~300 разработок за 2002–2011, вписана в ПСК и в информационную сеть управления, вела учёт сокращения затрат, но к 2014 весь состав уволился. На Урале службы «пережили изменения и действуют сейчас» (Попова, 2017): Синарский трубный (с 1973, из лаборатории НОТ), Уралвагонзавод, НТМК, Серовские заводы' },
+    ],
+    authors: [
+      { name: 'Ядов В. А.', from: 1960, to: 2015, born: 1929, key: true, label: 'Лаборатория социологических исследований ЛГУ; «Человек и его работа» (1967) — методический образец для заводских исследований на два десятилетия' },
+      { name: 'Здравомыслов А. Г.', from: 1960, to: 2009, born: 1928, key: true, label: 'Соавтор «Человека и его работы»; мотивация и отношение к труду' },
+      { name: 'Подмарков В. Г.', from: 1965, to: 1979, key: true, label: '«Введение в промышленную социологию» (1973) — настольная книга социологов труда; из его версии выросли социология труда и управленческое консультирование' },
+      { name: 'Герчиков В. И.', from: 1968, to: 2007, born: 1938, key: true, label: '🔥 Отраслевой центр НОТиУ при Пермском телефонном заводе (1971–1981) — социолог внутри нотовской службы; свод «Социальное планирование и социологическая служба в промышленности» (1984); докторская 1997 «От социального планирования — к управлению персоналом»; тест Motype живёт в HR' },
+      { name: 'Зайцев А. К.', from: 1977, to: 2010, key: true, label: 'Соцслужба КАМАЗа с 1977; концепция службы как ШТАБНОЙ при директоре + 4 функции (включая социально-инженерную) → «Положение о службе социального развития предприятия» 1986; автор технологии адаптации молодого работника → калужская школа управленческого консультирования' },
+      { name: 'Пригожин А. И.', from: 1976, to: 2026, secondary: true, label: '«Социология организаций» (1980), ВНИИСИ 1976–1991 → первая в стране школа консультантов по управлению (линия, живая по маяку)' },
+      { name: 'Тарасов В. К.', from: 1973, to: 2026, born: 1942, secondary: true, label: 'СААРС — система автоматизированной аттестации руководителей и специалистов (метод, 1973; книга 1982) → Таллинская школа менеджеров (1984), конкурсы руководителей 1985–1988. У Щербины (2008) — в ряду тех, кто в консультационном режиме создал систему технологических средств: форма «школа как продукт»' },
+      { name: 'Щербина В. В.', from: 1975, to: 2026, secondary: true, label: 'Наиболее полная история движения (2008): «пришедшие на предприятие осознали, что не могут вести себя как НИИ, и начали действовать как управленцы»' },
+      { name: 'Максимов Б. И.', from: 1970, to: 2014, secondary: true, label: 'Заводской социолог → СИ РАН; свидетельство и диагноз: заводская социология — «жертва рынка, точнее российского способа внедрения рыночных отношений»' },
+      { name: 'Школа человеческих отношений (США)', from: 1930, to: 1970, west: true, label: 'Идеология планов социального развития прямо признавалась сочетанием научного коммунизма и западной школы «человеческих отношений» (Щербина, 2008)' },
+    ],
+    tall: true,
+  },
+
+  {
+    section: 'late-soviet',
+    name: 'Московский методологический кружок (ММК)',
+    kontur: 'uni',
+    meta: 'МЛК 1952 (Щедровицкий — Зиновьев — Грушин — Мамардашвили) → ММК → организационно-деятельностные игры; методология ОРУ — организации, руководства и управления',
+    periods: [
+      { from: 1952, to: 1967, type: 'bloom', label: 'Московский логический кружок: семинар при кафедре логики философского факультета МГУ (кафедра С. А. Яновской); содержательно-генетическая логика, теория деятельности' },
+      { from: 1968, to: 1978, type: 'suppression', label: '🔥 Щедровицкий исключён из КПСС за «письмо 170-ти» в защиту Гинзбурга и Галанскова; набор коллективной монографии ММК рассыпан как «идеологически вредный». Академическая позиция потеряна: после ВНИИТЭ (1969) — годы без института, с 1974 старший преподаватель института физкультуры; докторская не защищена' },
+      { from: 1979, to: 1993, type: 'bloom', label: '🔥 Организационно-деятельностные игры: 93 игры за пятнадцать лет, последняя — Болшево, 1993. Школа работает без института-носителя: семинар, игры, ученики' },
+      { from: 1983, to: 1983, type: 'suppression', label: 'Разгром ЦЭМИ при Черненко задевает и методологов: Щедровицкого укрывает Никаноров в ЦНИИпроект' },
+      { from: 1994, to: 2026, type: 'revival', label: 'Наследие расходится через учеников и консультантов: ОДИ → инновационные игры Дудченко, методология ОРУ в корпоративном консультировании; «Путеводитель по методологии организации, руководства и управления» издан посмертно' },
+    ],
+    authors: [
+      { name: 'Щедровицкий Г. П.', from: 1952, to: 1994, born: 1929, key: true, label: 'Основатель и лидер ММК; к.ф.н. 1964, доктора не защитил; ВНИИТЭ 1965–1969 — проектирование деятельности операторов; 93 ОДИ в 1979–1993' },
+      { name: 'Зиновьев А. А.', from: 1952, to: 1978, born: 1922, key: true, label: 'Соучредитель МЛК, логика научного познания; в 1978 выслан из СССР — школа теряет логическое крыло' },
+      { name: 'Ладенко И. С.', from: 1952, to: 1992, born: 1933, key: true, label: 'Новосибирская ветка: интеллектуальные системы и игротехника; «Методология исследования и проектирования» (1981)' },
+      { name: 'Дудченко В. С.', from: 1979, to: 2007, secondary: true, label: 'Инновационные игры (около 360 к концу 1990-х); кандидатская 1983 — перенос метода в управленческое консультирование' },
+      { name: 'Никаноров С. П.', from: 1970, to: 2015, secondary: true, label: 'ЦНИИпроект; концептуальное проектирование систем организационного управления; укрыл Щедровицкого в 1983' },
+      { name: 'Грушин Б. А.', from: 1952, to: 1960, secondary: true, label: 'Соучредитель МЛК; ушёл в социологию общественного мнения' },
+      { name: 'Мамардашвили М. К.', from: 1952, to: 1960, secondary: true, label: 'Соучредитель МЛК; ушёл в философию сознания' },
+    ],
+  },
+
+  {
+    section: 'late-soviet',
+    name: 'Новочеркасская система планирования (НЭВЗ, Родов)',
+    kontur: 'org',
+    meta: 'А. С. Родов — непрерывное оперативно-производственное планирование: план, поток, ритм; условное изделие и картотека пропорциональности',
+    periods: [
+      { from: 1960, to: 1962, type: 'bloom', label: 'Новочеркасский электровозостроительный завод: начальник производственного отдела А. С. Родов строит систему непрерывного оперативно-производственного планирования (НОПП)' },
+      { from: 1963, to: 1965, type: 'bloom', label: 'Выход за пределы завода: первые внедрения на других предприятиях; книги — Родов А., Крутянский Д. (1964); Омаров А. М., Грязнов А. Я. «Новая система оперативно-производственного планирования в действии» (М., 1965)' },
+      { from: 1965, to: 1985, type: 'bloom', label: '🔥 Тираж по стране: по некоторым оценкам систему применяли не менее 1500 предприятий. Механика: фиксированный график условного изделия на год с квартальной корректировкой, картотека пропорциональности между цехами, цех работает «под сборку сегодня» с расчётным опережением (заделом)' },
+      { from: 1991, to: 2005, type: 'suppression', label: '🔥 Выход из употребления: нестабильный спрос, рост номенклатуры, переход к штучному производству под заказ. Редкий случай — метод умер не от запрета и не от исчезновения плательщика, а от исчезновения самой задачи: серийности, на которой он стоял' },
+      { from: 2010, to: 2026, type: 'revival', label: 'Возврат в оборот через практиков и ТОС-сообщество: сутко-комплекты как современная замена условному изделию; система разбирается как отечественный аналог вытягивающего планирования' },
+    ],
+    authors: [
+      { name: 'Родов А. С.', from: 1960, to: 1975, key: true, label: 'Начальник производственного отдела НЭВЗ; автор системы «план, поток, ритм» — непрерывного оперативно-производственного планирования' },
+      { name: 'Крутянский Д.', from: 1964, to: 1970, secondary: true, label: 'Соавтор книги о новочеркасской системе (1964)' },
+      { name: 'Омаров А. М.', from: 1965, to: 1975, secondary: true, label: 'Соавтор обобщающей работы «Новая система оперативно-производственного планирования в действии» (1965)' },
+      { name: 'Грязнов А. Я.', from: 1965, to: 1975, secondary: true, label: 'Соавтор той же работы (1965)' },
+    ],
+  },
+
+  // ============== ПОСТСОВЕТСКИЕ ==============
+  {
+    section: 'post-soviet',
+    name: '«500 дней» и реформа 1990-1992',
+    kontur: 'eco',
+    meta: 'Шаталин — Явлинский — Петраков',
+    periods: [
+      { from: 1990, to: 1991, type: 'bloom', label: 'Программа «500 дней» (август 1990); Петраков — пом. Горбачёва' },
+      { from: 1992, to: 1993, type: 'suppression', label: 'Шоковая терапия Гайдара; программа отвергнута' },
+    ],
+    authors: [
+      { name: 'Шаталин С. С. (программа «500 дней»)', from: 1988, to: 1997, born: 1934, key: true },
+      { name: 'Петраков Н. Я. (пом. Горбачёва)', from: 1990, to: 1991, born: 1937, key: true },
+    ],
+  },
+  {
+    section: 'post-soviet',
+    name: 'Академическая критика реформ (триада РАН)',
+    kontur: 'eco',
+    meta: 'Львов — Петраков — Макаров',
+    periods: [
+      { from: 1990, to: 2014, type: 'bloom', label: 'Институциональная триада: ЦЭМИ + ИПР + Отделение экономики РАН' },
+      { from: 1999, to: 2007, type: 'bloom', label: 'Доклады РАН «Путь в XXI век» (1999), концепция нац. дивиденда (Львов 2002)' },
+    ],
+    authors: [
+      { name: 'Львов Д. С.', from: 1958, to: 2007, born: 1930, key: true },
+      { name: 'Петраков Н. Я.', from: 1990, to: 2014, born: 1937, key: true },
+      { name: 'Макаров В. Л.', from: 1985, to: 2026, born: 1937, key: true },
+    ],
+  },
+];
+
+// =======================
+//   RENDERING
+// =======================
+const timeline = document.getElementById('timeline');
+const tooltip = document.getElementById('tooltip');
+
+function buildYearAxis() {
+  const axis = document.createElement('div');
+  axis.className = 'year-axis';
+  const spacer = document.createElement('div');
+  spacer.className = 'year-axis-spacer';
+  spacer.innerHTML = '<div style="padding: 8px 12px; font-size: 11px; font-weight: 700; color: #444;">Школа / направление</div>';
+  axis.appendChild(spacer);
+  const scale = document.createElement('div');
+  scale.className = 'year-axis-scale';
+  scale.style.width = (YEAR_END - YEAR_START) * PX_PER_YEAR + 'px';
+  for (let y = YEAR_START; y <= YEAR_END; y += 5) {
+    const tick = document.createElement('div');
+    tick.className = 'year-tick';
+    if (y % 100 === 0) tick.classList.add('century');
+    else if (y % 25 === 0) tick.classList.add('major');
+    tick.style.left = yearToX(y) + 'px';
+    if (y % 25 === 0 || y === YEAR_END) tick.textContent = y;
+    scale.appendChild(tick);
+  }
+  axis.appendChild(scale);
+  timeline.appendChild(axis);
+}
+
+function buildSection(section) {
+  const header = document.createElement('div');
+  header.className = 'section-header';
+  header.dataset.section = section.id;
+  header.innerHTML = `<div class="name">${section.title}</div>`;
+  timeline.appendChild(header);
+}
+
+function buildSchool(school) {
+  const row = document.createElement('div');
+  row.className = 'school-row' + (school.tall ? ' tall' : '');
+  row.dataset.section = school.section;
+  row.dataset.kontur = school.kontur || '';
+
+  const name = document.createElement('div');
+  name.className = 'school-name';
+  const KONTUR = { eco: ['🏛', 'Контур: управление ЭКОНОМИКОЙ (народным хозяйством)'],
+                   org: ['🏭', 'Контур: управление ОРГАНИЗАЦИЕЙ (предприятием, трудом)'],
+                   uni: ['◈', 'Универсальная — оба контура (надсистемная методология)'] };
+  const kb = school.kontur && KONTUR[school.kontur]
+    ? `<span class="kontur k-${school.kontur}" title="${KONTUR[school.kontur][1]}">${KONTUR[school.kontur][0]}</span> ` : '';
+  name.innerHTML = `<div class="school-title">${kb}${school.name}</div><div class="school-meta">${school.meta}</div>`;
+  row.appendChild(name);
+
+  const track = document.createElement('div');
+  track.className = 'school-track';
+  track.style.width = (YEAR_END - YEAR_START) * PX_PER_YEAR + 'px';
+
+  for (const p of school.periods) {
+    const seg = document.createElement('div');
+    seg.className = `period ${p.type}`;
+    seg.style.left = yearToX(p.from) + 'px';
+    seg.style.width = yearWidth(p.from, p.to) + 'px';
+    const w = yearWidth(p.from, p.to);
+    if (w > 60) seg.textContent = `${p.from}–${p.to}`;
+    const typeName = p.type === 'bloom' ? 'Расцвет' : p.type === 'suppression' ? 'Забвение / разгром' : 'Возрождение';
+    seg.dataset.tip = `<strong>${p.from}–${p.to}: ${typeName}</strong><br>${p.label}`;
+    track.appendChild(seg);
+  }
+
+  for (const a of school.authors) {
+    const bar = document.createElement('div');
+    if (a.west) bar.className = 'author west';
+    else if (a.secondary) bar.className = 'author secondary';
+    else if (a.key) bar.className = 'author key';
+    else bar.className = 'author';
+    bar.style.left = yearToX(a.from) + 'px';
+    bar.style.width = yearWidth(a.from, a.to) + 'px';
+    let tip = `<strong>${a.name}</strong>`;
+    if (a.born) tip += `<br>Род. ${a.born}, активен ${a.from}–${a.to}`;
+    else tip += `<br>Активен ${a.from}–${a.to}`;
+    if (a.key) tip += '<br><em>Ключевая фигура школы</em>';
+    if (a.west) tip += '<br><em>Зарубежное влияние</em>';
+    if (a.secondary) tip += '<br><em>Автор второй линии</em>';
+    if (a.label) tip += `<br>${a.label}`;
+    bar.dataset.tip = tip;
+    track.appendChild(bar);
+
+    if (a.deathEvent) {
+      const dm = document.createElement('div');
+      dm.className = 'death-marker';
+      dm.style.left = yearToX(a.deathEvent.year) + 'px';
+      dm.dataset.tip = `<strong>✕ ${a.name}, ${a.deathEvent.year}</strong><br>${a.deathEvent.label}`;
+      track.appendChild(dm);
+    }
+  }
+
+  row.appendChild(track);
+  timeline.appendChild(row);
+}
+
+function renderTimeline() {
+  timeline.innerHTML = '';
+  // Обновляем CSS-переменную ширины, чтобы рамка timeline соответствовала видимому диапазону
+  document.documentElement.style.setProperty('--years', (YEAR_END - YEAR_START));
+  buildYearAxis();
+  let lastSection = null;
+  for (const school of SCHOOLS) {
+    if (school.section !== lastSection) {
+      const sec = SECTIONS.find(s => s.id === school.section);
+      buildSection(sec);
+      lastSection = school.section;
+    }
+    buildSchool(school);
+  }
+}
+
+// Авто-zoom: при активной секции — шкала с (минимальный_год − ZOOM_PADDING)
+function applyZoom(filter) {
+  if (filter === 'all') {
+    YEAR_START = ABS_YEAR_START;
+  } else {
+    const m = minYearForSection(filter);
+    if (m > 0) {
+      // округляем вниз до ближайшего десятилетия для эстетики делений шкалы
+      const desired = m - ZOOM_PADDING;
+      YEAR_START = Math.floor(desired / 10) * 10;
+      if (YEAR_START < ABS_YEAR_START) YEAR_START = ABS_YEAR_START;
+    } else {
+      YEAR_START = ABS_YEAR_START;
+    }
+  }
+  YEAR_END = ABS_YEAR_END;
+  renderTimeline();
+}
+
+renderTimeline();
+
+timeline.addEventListener('mouseover', e => {
+  const el = e.target.closest('[data-tip]');
+  if (!el) return;
+  tooltip.innerHTML = el.dataset.tip;
+  tooltip.style.display = 'block';
+});
+timeline.addEventListener('mousemove', e => {
+  if (tooltip.style.display !== 'block') return;
+  const x = e.clientX + 12;
+  const y = e.clientY + 12;
+  const maxX = window.innerWidth - tooltip.offsetWidth - 12;
+  tooltip.style.left = Math.min(x, maxX) + 'px';
+  tooltip.style.top = y + 'px';
+});
+timeline.addEventListener('mouseout', e => {
+  if (!e.relatedTarget || !e.relatedTarget.closest('[data-tip]')) {
+    tooltip.style.display = 'none';
+  }
+});
+
+let sectionFilter = 'all';
+let konturFilter = 'all';
+
+// Совместная видимость: раздел × контур. Заголовок раздела прячем, если в нём
+// не осталось видимых школ (или активен зум конкретного раздела).
+function applyFilters() {
+  document.querySelectorAll('.school-row').forEach(row => {
+    const bySec = sectionFilter === 'all' || row.dataset.section === sectionFilter;
+    const byKon = konturFilter === 'all' || row.dataset.kontur === konturFilter;
+    row.classList.toggle('hidden', !(bySec && byKon));
+  });
+  document.querySelectorAll('.section-header').forEach(h => {
+    if (sectionFilter !== 'all') { h.classList.add('hidden'); return; }
+    const any = [...document.querySelectorAll(`.school-row[data-section="${h.dataset.section}"]`)]
+      .some(r => !r.classList.contains('hidden'));
+    h.classList.toggle('hidden', !any);
+  });
+}
+
+document.querySelectorAll('.kontur-controls button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.kontur-controls button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    konturFilter = btn.dataset.konturFilter;
+    applyFilters();
+  });
+});
+
+document.querySelectorAll('.controls button[data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.controls button[data-filter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    sectionFilter = f;
+
+    // Авто-zoom шкалы: для конкретной секции начало = (минимальный_год − 10),
+    // округлённое вниз до десятилетия. renderTimeline() полностью перестраивает DOM.
+    applyZoom(f);
+
+    // После перерисовки заново применяем фильтры видимости (раздел × контур)
+    applyFilters();
+
+    // Обновляем баннер активной секции
+    const banner = document.getElementById('activeSectionBanner');
+    const titleEl = document.getElementById('activeSectionTitle');
+    const metaEl = document.getElementById('activeSectionMeta');
+    if (f === 'all') {
+      banner.classList.remove('visible');
+    } else {
+      const sect = SECTIONS.find(s => s.id === f);
+      if (sect) {
+        titleEl.textContent = sect.title;
+        const schoolsCount = SCHOOLS.filter(s => s.section === f).length;
+        const word = schoolsCount === 1 ? 'школа' : (schoolsCount < 5 ? 'школы' : 'школ');
+        const yearsInfo = ' · шкала с ' + YEAR_START + ' г.';
+        metaEl.textContent = schoolsCount + ' ' + word + ' в этом разделе' + yearsInfo;
+        banner.classList.add('visible');
+      }
+    }
+  });
+});
+
+// === ГЛАВНЫЕ ВКЛАДКИ верхнего уровня (3 модуля) ===
+document.querySelectorAll('.main-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.main-tabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const m = btn.dataset.module;
+    // Карта: module-id → CSS-id секции
+    const map = {
+      'schools':     'module-schools',
+      'connections': 'module-connections',
+      'patterns':    'module-patterns'
+    };
+    Object.entries(map).forEach(([key, sectionId]) => {
+      const sect = document.getElementById(sectionId);
+      if (sect) sect.classList.toggle('hidden', key !== m);
+    });
+    // Прокрутка к верху, чтобы пользователь сразу видел заголовок модуля
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+});
+
+// === Вкладки модуля «КЛЮЧЕВЫЕ ЗАКОНОМЕРНОСТИ» ===
+// Оборачиваем каждый h3+p в блоке .summary в <div class="pattern pattern-N">
+(function wrapPatterns() {
+  const summary = document.querySelector('.summary');
+  if (!summary) return;
+  const h3List = summary.querySelectorAll('h3');
+  h3List.forEach((h3, idx) => {
+    const num = idx + 1;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'pattern pattern-' + num;
+    wrapper.dataset.patternNum = num;
+    // Переносим h3 и следующий p в обёртку
+    const next = h3.nextElementSibling; // <p>
+    h3.parentNode.insertBefore(wrapper, h3);
+    wrapper.appendChild(h3);
+    if (next && next.tagName === 'P') wrapper.appendChild(next);
+  });
+})();
+
+// Полные названия для баннера — берём из соответствующих h3
+const PATTERN_TITLES = {};
+document.querySelectorAll('.pattern').forEach(p => {
+  const num = p.dataset.patternNum;
+  const h3 = p.querySelector('h3');
+  if (h3) PATTERN_TITLES[num] = h3.textContent.trim();
+});
+
+document.querySelectorAll('.pattern-controls button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pattern-controls button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.patternFilter;
+
+    document.querySelectorAll('.pattern').forEach(p => {
+      p.classList.toggle('hidden', f !== 'all' && p.dataset.patternNum !== f);
+    });
+
+    const pBanner = document.getElementById('activePatternBanner');
+    const pTitle = document.getElementById('activePatternTitle');
+    if (f === 'all') {
+      pBanner.classList.remove('visible');
+    } else {
+      pTitle.textContent = PATTERN_TITLES[f] || ('Закономерность ' + f);
+      pBanner.classList.add('visible');
+    }
+
+    // Прокрутить блок резюме к началу
+    document.querySelector('.summary').scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+});
+
+// === Вкладки модуля СВЯЗЕЙ между школами ===
+const CONN_TITLES = {
+  'borrowing':     'I. Заимствования с Запада',
+  'heritage':      'II. Внутренние преемства (учитель → ученик)',
+  'institutional': 'III. Институциональные связи (одна площадка → много фигур)',
+  'polemic':       'IV. Полемики (конкурирующие школы)',
+  'personal':      'V. Личные связи (дружба, сотрудничество)',
+  'patron':        'VI. Политическое патронство',
+  'bridge':        'VII. Институциональные мосты — единые площадки 1920-х',
+  'exporting':     'VIII. Экспорт идей на Запад (отечественные корни в западном каноне)'
+};
+
+document.querySelectorAll('.conn-controls button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.conn-controls button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.connFilter;
+
+    // Показать только группу с соответствующим классом, или все при 'all'
+    document.querySelectorAll('.conn-group').forEach(g => {
+      const matches = g.classList.contains(f);
+      g.classList.toggle('hidden', f !== 'all' && !matches);
+    });
+
+    // Баннер активного типа связей
+    const cBanner = document.getElementById('activeConnBanner');
+    const cTitle = document.getElementById('activeConnTitle');
+    if (f === 'all') {
+      cBanner.classList.remove('visible');
+    } else {
+      cTitle.textContent = CONN_TITLES[f] || f;
+      cBanner.classList.add('visible');
+    }
+
+    // Прокрутить блок связей к началу при переключении
+    document.querySelector('.connections').scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+});
+</script>
+</body>
+</html>
